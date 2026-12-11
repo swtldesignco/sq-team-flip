@@ -15,11 +15,13 @@ SWTL Design.
 
 - Front of the card: photo, name, role. Back of the card: bio and the item's button
   (LinkedIn or email), if it has one.
-- Desktop: the card flips on hover and on keyboard focus. Touch screens: tap the plus
-  button. Set `trigger: 'click'` to use the button everywhere.
+- The plus button on the photo flips the card. The close button, a click outside the
+  card, or Escape turns it back. Opening one card closes any other.
+- Hover does nothing by default. Set `trigger: 'hover'` to also flip on hover and
+  keyboard focus at desktop.
 - The card is as tall as its longer side, so a long bio never gets cut off.
 - Fonts, sizes and colours come from Site Styles and the section's own settings.
-- Escape turns a card back. With reduced motion on, the card cross-fades.
+- With reduced motion on, the card cross-fades.
 - When the script is absent (for example in the editor), the list section looks and
   edits exactly as Squarespace renders it. The role and bio show together under the name.
 
@@ -35,7 +37,7 @@ Requires the **Core plan or higher** and Squarespace **7.1**.
   /* Global settings. Remove any line to use its default. */
   window.sqTeamFlip = {
     sections: ['SECTION-ID'],
-    trigger: 'hover',
+    trigger: 'click',
     button: true
   };
 </script>
@@ -45,7 +47,8 @@ Requires the **Core plan or higher** and Squarespace **7.1**.
 <script defer src="https://cdn.jsdelivr.net/gh/swtldesignco/sq-team-flip@1/sq-team-flip.min.js"></script>
 ```
 
-3. Replace `SECTION-ID` with the list section's id (Step 2).
+3. Replace `SECTION-ID` with the list section's id (Step 2). Use the bare id only, for
+   example `'6b1c0849a0f29938510b5d42'`.
 4. Save. Check the **live** page with `?noredirect`. Code injection does not run in the
    editor.
 
@@ -74,7 +77,16 @@ Type the role, press **Shift + Enter** (or Enter), then type the bio. A person w
 one line gets no flip and no plus button.
 
 **Find the section id.** On the live page, right-click the section → Inspect. Look for
-`data-section-id="..."` on the `<section>`. Copy the value into `sections`.
+`data-section-id="..."` on the `<section>`. Copy **only the value between the quotes**
+into `sections`. Do not include `section[data-section-id=...]`.
+
+```html
+<!-- Right -->
+sections: ['6b1c0849a0f29938510b5d42']
+
+<!-- Wrong -->
+sections: ['section[data-section-id="6b1c0849a0f29938510b5d42"]']
+```
 
 ## Customizations
 
@@ -83,7 +95,7 @@ Global settings, in `window.sqTeamFlip`:
 | Setting | Default | Options | What it does |
 | --- | --- | --- | --- |
 | `sections` | `[]` | array of section ids, or objects | Which list sections become flip cards. Nothing happens when empty. |
-| `trigger` | `'hover'` | `'hover'`, `'click'` | `hover` flips on hover and keyboard focus, and by the plus button on touch screens. `click` flips only by the button. |
+| `trigger` | `'click'` | `'click'`, `'hover'` | `click`: only the plus button flips the card. The close button, a click outside, or Escape turns it back. `hover`: also flips on hover and keyboard focus at desktop; touch screens still use the button. |
 | `button` | `true` | `true`, `false` | Shows the plus button on the photo and the close button on the bio. |
 | `showLabel` | `'Show bio for'` | any text | Screen-reader label of the plus button. The person's name is added. |
 | `hideLabel` | `'Hide bio for'` | any text | Screen-reader label of the close button. The person's name is added. |
@@ -95,7 +107,7 @@ Per-section settings. Use an object in place of the id:
   window.sqTeamFlip = {
     sections: [
       'FIRST-SECTION-ID',
-      { id: 'SECOND-SECTION-ID', trigger: 'click', button: true }
+      { id: 'SECOND-SECTION-ID', trigger: 'hover', button: true }
     ]
   };
 </script>
@@ -104,7 +116,7 @@ Per-section settings. Use an object in place of the id:
 | Per-section key | Default | Options | What it does |
 | --- | --- | --- | --- |
 | `id` | none (required) | section id | The list section. |
-| `trigger` | the global `trigger` | `'hover'`, `'click'` | Overrides the global value for this section. |
+| `trigger` | the global `trigger` | `'click'`, `'hover'` | Overrides the global value for this section. |
 | `button` | the global `button` | `true`, `false` | Overrides the global value for this section. |
 
 With `button: false` and `trigger: 'click'` there is no way to flip a card. Keep the
@@ -118,7 +130,8 @@ flip a card.
 - [ ] Section id is in `sections`.
 - [ ] Live page checked at desktop, tablet (768 to 1024px) and mobile (767px and under).
 - [ ] Longest bio checked on mobile: the card grows, nothing is cut off.
-- [ ] Tab reaches every card, Enter flips it, Escape turns it back.
+- [ ] Tab reaches every plus button, Enter flips the card, Escape turns it back.
+- [ ] A click outside an open card turns it back.
 - [ ] Page still reads well in the editor (role and bio under the name).
 
 ---
@@ -178,7 +191,7 @@ Native markup (Squarespace, unchanged in the editor):
 After the script runs:
 
 ```html
-<ul class="user-items-list-item-container user-items-list-simple sq-tf" data-sq-tf-trigger="hover">
+<ul class="user-items-list-item-container user-items-list-simple sq-tf" data-sq-tf-trigger="click">
   <li class="list-item sq-tf-card sq-tf-card--has-bio">
     <div class="sq-tf__inner">
       <div class="sq-tf__face sq-tf__front">
@@ -200,7 +213,8 @@ After the script runs:
 </ul>
 ```
 
-State classes: `is-flipped` on the `li` when a card is pinned open by a button.
+State classes: `is-flipped` on the `li` when a card is open. In `click` mode the side
+facing away is `inert`, so Tab skips it.
 In `hover` mode the hover and focus flip is CSS only, inside
 `@media (hover: hover) and (pointer: fine)`.
 

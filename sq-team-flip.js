@@ -21,7 +21,7 @@
 
   var DEFAULTS = {
     sections: [],      // list section ids, or objects: { id: '...', trigger: 'click' }
-    trigger: 'hover',  // hover | click. Hover also flips on keyboard focus.
+    trigger: 'click',  // click | hover. Click: only the plus button flips the card.
     button: true,      // show the plus button
     showLabel: 'Show bio for',
     hideLabel: 'Hide bio for'
@@ -178,8 +178,18 @@
     // Two buttons share one state: a plus on the photo, a close mark on the bio.
     var toggles = [];
 
-    function setFlipped(value) {
+    var clickOnly = options.trigger !== 'hover';
+
+    // focusTarget (optional): the button to focus once the card has turned.
+    function setFlipped(value, focusTarget) {
       item.classList.toggle('is-flipped', value);
+      if (clickOnly) {
+        // The side facing away takes no focus and no clicks.
+        back.inert = !value;
+        front.inert = false;
+      }
+      if (focusTarget) { focusTarget.focus(); }
+      if (clickOnly) { front.inert = value; }
       for (var t = 0; t < toggles.length; t++) {
         toggles[t].setAttribute('aria-expanded', value ? 'true' : 'false');
         toggles[t].setAttribute('aria-label', (value ? cfg.hideLabel : cfg.showLabel) + ' ' + name);
@@ -193,10 +203,10 @@
       toggle.innerHTML = PLUS_ICON;
       toggle.addEventListener('click', function () {
         var next = !item.classList.contains('is-flipped');
-        setFlipped(next);
         // Keep keyboard focus on the button that is now facing the visitor.
         var facing = toggles[next ? toggles.length - 1 : 0];
-        if (facing && facing !== toggle && document.activeElement === toggle) { facing.focus(); }
+        var moveFocus = facing && facing !== toggle && document.activeElement === toggle;
+        setFlipped(next, moveFocus ? facing : null);
       });
       // On the bio the button comes first, so Tab reaches it before any link.
       if (extraClass === 'sq-tf__toggle--close') {
@@ -222,12 +232,30 @@
     // Escape turns a pinned card back.
     item.addEventListener('keydown', function (event) {
       if (event.key === 'Escape' && item.classList.contains('is-flipped')) {
-        setFlipped(false);
-        if (toggles[0]) { toggles[0].focus(); }
+        setFlipped(false, toggles[0]);
       }
     });
 
+    // Used by the click-outside handler below.
+    item.sqTeamFlipClose = function () { setFlipped(false); };
+
   }
+
+  /* ------------------------------------------------------------
+     A click, tap or keyboard focus outside an open card turns it back
+     ------------------------------------------------------------ */
+
+  function closeOthers(event) {
+    var open = document.querySelectorAll('.sq-tf-card.is-flipped');
+    for (var i = 0; i < open.length; i++) {
+      if (!open[i].contains(event.target) && open[i].sqTeamFlipClose) {
+        open[i].sqTeamFlipClose();
+      }
+    }
+  }
+
+  document.addEventListener('click', closeOthers);
+  document.addEventListener('focusin', closeOthers);
 
   /* ------------------------------------------------------------
      Find the sections and build them
@@ -258,7 +286,7 @@
       var items = list.querySelectorAll('.list-item');
       for (var i = 0; i < items.length; i++) { buildCard(items[i], options); }
       list.classList.add('sq-tf');
-      list.setAttribute('data-sq-tf-trigger', options.trigger === 'click' ? 'click' : 'hover');
+      list.setAttribute('data-sq-tf-trigger', options.trigger === 'hover' ? 'hover' : 'click');
     }
   }
 

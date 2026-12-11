@@ -84,8 +84,8 @@
 
 /* ------------------------------------------------------------
    3. The flip
-   Pointer devices: hover or keyboard focus.
-   Any device: the plus button (adds "is-flipped").
+   Default: the plus button (adds "is-flipped").
+   Optional hover trigger, pointer devices: hover or keyboard focus.
    ------------------------------------------------------------ */
 
 .sq-tf .sq-tf-card.is-flipped .sq-tf__inner {
