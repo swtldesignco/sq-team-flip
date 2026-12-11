@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>sq-team-flip demo</title>
+
+  <style>
+    /* Test double for a native Squarespace 7.1 list section (Simple list).
+       Structure and class names read from a live 7.1 site on 2026-12-11.
+       Not part of the install. */
+    :root {
+      --white-hsl: 40, 30%, 97%;
+      --black-hsl: 210, 14%, 9%;
+      --accent-hsl: 14, 78%, 52%;
+      --lightAccent-hsl: 40, 22%, 90%;
+      --darkAccent-hsl: 210, 12%, 26%;
+    }
+
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      line-height: 1.5;
+      color: hsla(var(--black-hsl), 1);
+      background: hsla(var(--white-hsl), 1);
+    }
+
+    .user-items-list {
+      padding: 6vmax 4vw;
+    }
+
+    .list-section-title {
+      padding-bottom: 50px;
+      font-size: 2rem;
+      text-align: center;
+    }
+
+    .list-section-title p {
+      margin: 0;
+    }
+
+    .user-items-list-simple {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-gap: 60px 40px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .list-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .list-item-content__title {
+      margin: 0 auto;
+      font-size: 1.3rem;
+      font-weight: 500;
+    }
+
+    .list-item-content__description {
+      margin-right: auto;
+      margin-left: auto;
+      font-size: 0.95rem;
+      color: hsla(var(--darkAccent-hsl), 1);
+    }
+
+    .list-item-content__description p {
+      margin: 0;
+    }
+
+    .list-item-content__button-wrapper {
+      margin-top: 1rem;
+    }
+
+    .list-item-content__button {
+      display: inline-block;
+      padding: 0.6rem 1.2rem;
+      font-size: 0.85rem;
+      color: hsla(var(--white-hsl), 1);
+      text-decoration: none;
+      background: hsla(var(--black-hsl), 1);
+    }
+
+    .demo-note {
+      max-width: 60ch;
+      margin: 0 auto;
+      padding: 0 4vw 6vmax;
+      font-size: 0.9rem;
+      color: hsla(var(--darkAccent-hsl), 1);
+      text-align: center;
+    }
+
+    @media (min-width: 768px) and (max-width: 1024px) {
+      .user-items-list-simple {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 767px) {
+      .user-items-list-simple {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  </style>
+
+  <!-- ===== Install, part 1: Page Header Code Injection ===== -->
+  <link rel="stylesheet" href="../sq-team-flip.css">
+  <script>
+    window.sqTeamFlip = {
+      sections: ['demo-team-section']
+    };
+  </script>
+</head>
+<body>
+
+  <section class="page-section user-items-list-section" data-section-id="demo-team-section">
+    <div class="content-wrapper">
+      <div class="content">
+        <div class="user-items-list" data-section-id="user-items-list">
+          <div class="list-section-title" id="demo-team-section">
+            <p>Meet the team</p>
+          </div>
+          <ul class="user-items-list-item-container user-items-list-simple" data-controller="UserItemsListSimple" data-num-columns="4" data-section-id="demo-team-section">
+        <li class="list-item" data-is-card-enabled="false">
+          <div class="list-item-media" style="margin-bottom: 8%; width: 75%;">
+            <div class="list-item-media-inner" data-aspect-ratio="original">
+              <svg class="list-image" viewBox="0 0 400 280" role="img" aria-label="Portrait placeholder" style="display:block;width:100%;height:auto;"><rect width="400" height="280" fill="#e9d9c8"/><circle cx="200" cy="112" r="46" fill="#c98f6b"/><path d="M96 280c0-62 46-104 104-104s104 42 104 104z" fill="#c98f6b"/></svg>
+            </div>
+          </div>
+          <div class="list-item-content">
+            <div class="list-item-content__text-wrapper">
+              <h2 class="list-item-content__title" style="max-width: 75%;">Monet Goode</h2>
+              <div class="list-item-content__description" style="margin-top: 4%; max-width: 75%;">
+                <p class="" style="white-space:pre-wrap;">Creative Director<br><br>Monet leads the studio’s creative work. She joined in 2019 after ten years in editorial design, and still art-directs every shoot herself.</p>
+              </div>
+            </div>
+            <div class="list-item-content__button-wrapper">
+              <div class="list-item-content__button-container">
+                <a class="list-item-content__button sqs-block-button-element sqs-button-element--primary" href="#linkedin">LinkedIn</a>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li class="list-item" data-is-card-enabled="false">
+          <div class="list-item-media" style="margin-bottom: 8%; width: 75%;">
+            <div class="list-item-media-inner" data-aspect-ratio="original">
+              <svg class="list-image" viewBox="0 0 400 280" role="img" aria-label="Portrait placeholder" style="display:block;width:100%;height:auto;"><rect width="400" height="280" fill="#dfe3e2"/><circle cx="200" cy="112" r="46" fill="#5d7d94"/><path d="M96 280c0-62 46-104 104-104s104 42 104 104z" fill="#5d7d94"/></svg>
+            </div>
+          </div>
+          <div class="list-item-content">
+            <div class="list-item-content__text-wrapper">
+              <h2 class="list-item-content__title" style="max-width: 75%;">Emmett Marsh</h2>
+              <div class="list-item-content__description" style="margin-top: 4%; max-width: 75%;">
+                <p class="" style="white-space:pre-wrap;">Head of Operations<br><br>Emmett keeps projects on time and on budget. Before the studio he ran production for a furniture maker in Portland.</p>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li class="list-item" data-is-card-enabled="false">
+          <div class="list-item-media" style="margin-bottom: 8%; width: 75%;">
+            <div class="list-item-media-inner" data-aspect-ratio="original">
+              <svg class="list-image" viewBox="0 0 400 280" role="img" aria-label="Portrait placeholder" style="display:block;width:100%;height:auto;"><rect width="400" height="280" fill="#e6dccd"/><circle cx="200" cy="112" r="46" fill="#8a6f55"/><path d="M96 280c0-62 46-104 104-104s104 42 104 104z" fill="#8a6f55"/></svg>
+            </div>
+          </div>
+          <div class="list-item-content">
+            <div class="list-item-content__text-wrapper">
+              <h2 class="list-item-content__title" style="max-width: 75%;">Eleanor Parks</h2>
+              <div class="list-item-content__description" style="margin-top: 4%; max-width: 75%;">
+                <p class="" style="white-space:pre-wrap;">Lead Engineer<br><br>Eleanor builds the sites. She cares about fast pages, clean handoffs, and documentation that people read.</p>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li class="list-item" data-is-card-enabled="false">
+          <div class="list-item-media" style="margin-bottom: 8%; width: 75%;">
+            <div class="list-item-media-inner" data-aspect-ratio="original">
+              <svg class="list-image" viewBox="0 0 400 280" role="img" aria-label="Portrait placeholder" style="display:block;width:100%;height:auto;"><rect width="400" height="280" fill="#e3e0d2"/><circle cx="200" cy="112" r="46" fill="#6f7a62"/><path d="M96 280c0-62 46-104 104-104s104 42 104 104z" fill="#6f7a62"/></svg>
+            </div>
+          </div>
+          <div class="list-item-content">
+            <div class="list-item-content__text-wrapper">
+              <h2 class="list-item-content__title" style="max-width: 75%;">Karl Holland</h2>
+              <div class="list-item-content__description" style="margin-top: 4%; max-width: 75%;">
+                <p class="" style="white-space:pre-wrap;">Client Services Manager<br><br>Karl is the first call for every client. He has worked with most of them for more than five years.</p>
+              </div>
+            </div>
+          </div>
+        </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <p class="demo-note">With a mouse, hover a card. With a keyboard, Tab to a card. On a phone, tap the plus. The first line of each description is the role. The rest is the bio.</p>
+
+  <!-- ===== Install, part 2: Footer Code Injection ===== -->
+  <script src="../sq-team-flip.js"></script>
+</body>
+</html>

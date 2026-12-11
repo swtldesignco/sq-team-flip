@@ -1,0 +1,209 @@
+/*!
+ * sq-team-flip.css v1.0.0
+ * Team cards that flip to show a bio, on a native Squarespace 7.1 list section.
+ * SWTL Design.
+ *
+ * Every rule sits under a class the script adds. Without the script the
+ * list section looks and edits exactly as Squarespace renders it.
+ */
+
+/* ------------------------------------------------------------
+   1. Settings a site owner may tune (override in Custom CSS)
+   ------------------------------------------------------------ */
+
+.sq-tf {
+  --sq-tf-duration: 0.7s;
+  --sq-tf-ease: cubic-bezier(0.65, 0, 0.35, 1);
+  --sq-tf-perspective: 1400px;
+  --sq-tf-back-bg: hsla(var(--lightAccent-hsl, 40, 22%, 90%), 1);
+  --sq-tf-back-color: inherit;
+  --sq-tf-back-padding: 8%;
+  --sq-tf-radius: 0px;
+  --sq-tf-button-size: 40px;
+  --sq-tf-button-bg: hsla(var(--white-hsl, 0, 0%, 100%), 1);
+  --sq-tf-button-color: hsla(var(--black-hsl, 0, 0%, 7%), 1);
+  --sq-tf-button-offset: 12px;
+}
+
+/* ------------------------------------------------------------
+   2. The card
+   Both faces share one grid cell, so the card is as tall as
+   the longer face. No fixed heights.
+   ------------------------------------------------------------ */
+
+.sq-tf .sq-tf-card {
+  position: relative;
+  perspective: var(--sq-tf-perspective);
+}
+
+.sq-tf .sq-tf__inner {
+  display: grid;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform var(--sq-tf-duration) var(--sq-tf-ease);
+}
+
+.sq-tf .sq-tf__face {
+  grid-area: 1 / 1;
+  min-width: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Front: photo, name, role. Keeps the native layout. */
+.sq-tf .sq-tf__front {
+  display: flex;
+  flex-direction: column;
+  align-items: inherit;
+}
+
+/* Back: the bio, on a plain surface. */
+.sq-tf .sq-tf__back {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: var(--sq-tf-back-padding);
+  color: var(--sq-tf-back-color);
+  background-color: var(--sq-tf-back-bg);
+  border-radius: var(--sq-tf-radius);
+  transform: rotateY(180deg);
+}
+
+.sq-tf .sq-tf__back .sq-tf__bio > :first-child {
+  margin-top: 0;
+}
+
+.sq-tf .sq-tf__back .sq-tf__bio > :last-child {
+  margin-bottom: 0;
+}
+
+.sq-tf .sq-tf__role {
+  margin: 0;
+}
+
+/* ------------------------------------------------------------
+   3. The flip
+   Pointer devices: hover or keyboard focus.
+   Any device: the plus button (adds "is-flipped").
+   ------------------------------------------------------------ */
+
+.sq-tf .sq-tf-card.is-flipped .sq-tf__inner {
+  transform: rotateY(180deg);
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+  .sq-tf[data-sq-tf-trigger="hover"] .sq-tf-card--has-bio:hover .sq-tf__inner,
+  .sq-tf[data-sq-tf-trigger="hover"] .sq-tf-card--has-bio:focus-within .sq-tf__inner {
+    transform: rotateY(180deg);
+  }
+
+}
+
+/* ------------------------------------------------------------
+   4. The plus button
+   ------------------------------------------------------------ */
+
+.sq-tf .sq-tf__toggle {
+  position: absolute;
+  top: var(--sq-tf-button-offset);
+  right: var(--sq-tf-button-offset);
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--sq-tf-button-size);
+  height: var(--sq-tf-button-size);
+  padding: 0;
+  color: var(--sq-tf-button-color);
+  background-color: var(--sq-tf-button-bg);
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.sq-tf .sq-tf__toggle svg {
+  width: 45%;
+  height: 45%;
+  transition: transform 0.3s ease;
+}
+
+/* The photo holds the plus on its corner. */
+.sq-tf .sq-tf__media {
+  position: relative;
+}
+
+/* On the bio the same icon is turned to make a close mark. */
+.sq-tf .sq-tf__toggle--close svg {
+  transform: rotate(45deg);
+}
+
+.sq-tf .sq-tf__toggle:focus-visible {
+  outline: 2px solid var(--sq-tf-button-color);
+  outline-offset: 3px;
+}
+
+/* With a mouse the card turns back when the pointer leaves, so the close
+   mark only shows on a card that was pinned open with the button. */
+@media (hover: hover) and (pointer: fine) {
+
+  .sq-tf[data-sq-tf-trigger="hover"] .sq-tf-card:not(.is-flipped) .sq-tf__toggle--close {
+    visibility: hidden;
+  }
+
+}
+
+/* ------------------------------------------------------------
+   5. Reduced motion: the faces cross-fade, nothing turns
+   ------------------------------------------------------------ */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .sq-tf .sq-tf__inner,
+  .sq-tf .sq-tf-card.is-flipped .sq-tf__inner,
+  .sq-tf[data-sq-tf-trigger="hover"] .sq-tf-card--has-bio:hover .sq-tf__inner,
+  .sq-tf[data-sq-tf-trigger="hover"] .sq-tf-card--has-bio:focus-within .sq-tf__inner {
+    transform: none;
+    transition: none;
+  }
+
+  .sq-tf .sq-tf__face {
+    transition: opacity 0.2s linear;
+  }
+
+  .sq-tf .sq-tf__back {
+    transform: none;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .sq-tf .sq-tf-card.is-flipped .sq-tf__back {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .sq-tf .sq-tf-card.is-flipped .sq-tf__front {
+    opacity: 0;
+  }
+
+  .sq-tf .sq-tf__toggle svg {
+    transition: none;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) and (hover: hover) and (pointer: fine) {
+
+  .sq-tf[data-sq-tf-trigger="hover"] .sq-tf-card--has-bio:hover .sq-tf__back,
+  .sq-tf[data-sq-tf-trigger="hover"] .sq-tf-card--has-bio:focus-within .sq-tf__back {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .sq-tf[data-sq-tf-trigger="hover"] .sq-tf-card--has-bio:hover .sq-tf__front,
+  .sq-tf[data-sq-tf-trigger="hover"] .sq-tf-card--has-bio:focus-within .sq-tf__front {
+    opacity: 0;
+  }
+
+}

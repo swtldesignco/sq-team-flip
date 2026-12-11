@@ -1,0 +1,38 @@
+/* ============================================================
+   NN. TEAM FLIP CARDS (sq-team-flip)
+   Paste in Custom CSS as its own numbered section.
+   Delete any line you do not need. Each line shows the default.
+   Squarespace Custom CSS runs LESS: keep the ~"..." wrappers.
+   ============================================================ */
+
+.sq-tf {
+  /* Speed of the flip */
+  --sq-tf-duration: 0.7s;
+
+  /* Depth of the flip. Smaller is more dramatic. */
+  --sq-tf-perspective: 1400px;
+
+  /* Bio side: background and text colour, from the site palette */
+  --sq-tf-back-bg: ~"hsla(var(--lightAccent-hsl), 1)";
+  --sq-tf-back-color: inherit;
+
+  /* Bio side: space around the text */
+  --sq-tf-back-padding: 8%;
+
+  /* Bio side: corner rounding */
+  --sq-tf-radius: 0px;
+
+  /* Plus button */
+  --sq-tf-button-size: 40px;
+  --sq-tf-button-bg: ~"hsla(var(--white-hsl), 1)";
+  --sq-tf-button-color: ~"hsla(var(--black-hsl), 1)";
+  --sq-tf-button-offset: 12px;
+}
+
+/* Example: accent-coloured bio side with white text */
+/*
+.sq-tf {
+  --sq-tf-back-bg: ~"hsla(var(--accent-hsl), 1)";
+  --sq-tf-back-color: ~"hsla(var(--white-hsl), 1)";
+}
+*/
