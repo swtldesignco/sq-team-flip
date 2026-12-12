@@ -1,6 +1,6 @@
 /*!
  * sq-team-flip.js v1.0.0
- * Team cards that flip to show a bio, on a native Squarespace 7.1 list section.
+ * Team cards that open to show a bio, on a native Squarespace 7.1 list section.
  * SWTL Design. github.com/swtldesignco/sq-team-flip
  *
  * Content stays in the list section editor:
@@ -8,6 +8,10 @@
  *   title        the name
  *   description  first line is the role, the rest is the bio
  *   button       optional (LinkedIn or email). Shown under the bio.
+ *
+ * The plus button on the photo opens a card: a colour fill rises from the
+ * bottom and the bio fades in. The same button, now a close mark, a click
+ * outside the card, or Escape closes it.
  *
  * Global settings (set above this script):
  *   window.sqTeamFlip = { sections: ['SECTION-ID'] };
@@ -20,9 +24,7 @@
   }
 
   var DEFAULTS = {
-    sections: [],      // list section ids, or objects: { id: '...', trigger: 'click' }
-    trigger: 'click',  // click | hover. Click: only the plus button flips the card.
-    button: true,      // show the plus button
+    sections: [],      // list section ids (the bare data-section-id value)
     showLabel: 'Show bio for',
     hideLabel: 'Hide bio for'
   };
@@ -130,7 +132,9 @@
      Build one card
      ------------------------------------------------------------ */
 
-  function buildCard(item, options) {
+  var cards = []; // built cards that have a bio
+
+  function buildCard(item) {
     if (item.classList.contains('sq-tf-card')) { return; }
 
     var content = item.querySelector('.list-item-content');
@@ -141,11 +145,18 @@
     var inner = document.createElement('div');
     inner.className = 'sq-tf__inner';
     var front = document.createElement('div');
-    front.className = 'sq-tf__face sq-tf__front';
+    front.className = 'sq-tf__front';
     var back = document.createElement('div');
-    back.className = 'sq-tf__face sq-tf__back';
+    back.className = 'sq-tf__back';
 
-    // Back: the bio keeps the native description class, so its size follows the section settings.
+    // Back: a colour fill, and a panel that holds the bio.
+    var fill = document.createElement('span');
+    fill.className = 'sq-tf__fill';
+    fill.setAttribute('aria-hidden', 'true');
+    var panel = document.createElement('div');
+    panel.className = 'sq-tf__panel';
+
+    // The bio keeps the native description class, so its size follows the section settings.
     var bio = document.createElement('div');
     bio.className = 'sq-tf__bio list-item-content__description';
     var parts = description ? splitDescription(description) : { role: null, bio: [] };
@@ -157,105 +168,89 @@
 
     var hasBio = bio.children.length > 0;
     if (hasBio) {
-      back.appendChild(bio);
+      panel.appendChild(bio);
       // The optional item button (LinkedIn, email) sits under the bio.
       var button = item.querySelector('.list-item-content__button-wrapper') ||
         item.querySelector('.list-item-content__button-container');
-      if (button) { back.appendChild(button); }
+      if (button) { panel.appendChild(button); }
+      back.appendChild(fill);
+      back.appendChild(panel);
     }
 
     // Front: everything Squarespace rendered, in its original order.
     while (item.firstChild) { front.appendChild(item.firstChild); }
     inner.appendChild(front);
-    if (hasBio) { inner.appendChild(back); }
     item.appendChild(inner);
     item.classList.add('sq-tf-card');
-    if (!hasBio) { return; } // nothing to flip to
+    if (!hasBio) { return; } // nothing to open
     item.classList.add('sq-tf-card--has-bio');
 
     var name = title ? title.textContent.replace(/\s+/g, ' ').trim() : '';
 
-    // Two buttons share one state: a plus on the photo, a close mark on the bio.
-    var toggles = [];
+    // One button: a plus that turns into a close mark. It sits between the
+    // front and the bio, so Tab goes from the button into the open bio.
+    var toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'sq-tf__toggle';
+    toggle.innerHTML = PLUS_ICON;
+    inner.appendChild(toggle);
+    inner.appendChild(back);
 
-    var clickOnly = options.trigger !== 'hover';
-
-    // focusTarget (optional): the button to focus once the card has turned.
-    function setFlipped(value, focusTarget) {
-      item.classList.toggle('is-flipped', value);
-      if (clickOnly) {
-        // The side facing away takes no focus and no clicks.
-        back.inert = !value;
-        front.inert = false;
-      }
-      if (focusTarget) { focusTarget.focus(); }
-      if (clickOnly) { front.inert = value; }
-      for (var t = 0; t < toggles.length; t++) {
-        toggles[t].setAttribute('aria-expanded', value ? 'true' : 'false');
-        toggles[t].setAttribute('aria-label', (value ? cfg.hideLabel : cfg.showLabel) + ' ' + name);
-      }
+    function setOpen(value) {
+      item.classList.toggle('is-open', value);
+      back.inert = !value; // a closed bio takes no focus and no clicks
+      toggle.setAttribute('aria-expanded', value ? 'true' : 'false');
+      toggle.setAttribute('aria-label', (value ? cfg.hideLabel : cfg.showLabel) + ' ' + name);
     }
 
-    function addToggle(parent, extraClass) {
-      var toggle = document.createElement('button');
-      toggle.type = 'button';
-      toggle.className = 'sq-tf__toggle ' + extraClass;
-      toggle.innerHTML = PLUS_ICON;
-      toggle.addEventListener('click', function () {
-        var next = !item.classList.contains('is-flipped');
-        // Keep keyboard focus on the button that is now facing the visitor.
-        var facing = toggles[next ? toggles.length - 1 : 0];
-        var moveFocus = facing && facing !== toggle && document.activeElement === toggle;
-        setFlipped(next, moveFocus ? facing : null);
-      });
-      // On the bio the button comes first, so Tab reaches it before any link.
-      if (extraClass === 'sq-tf__toggle--close') {
-        parent.insertBefore(toggle, parent.firstChild);
-      } else {
-        parent.appendChild(toggle);
-      }
-      toggles.push(toggle);
-    }
+    toggle.addEventListener('click', function () {
+      setOpen(!item.classList.contains('is-open'));
+    });
 
-    if (options.button) {
-      // The photo holds the plus, so it sits on the corner of the image.
-      var mediaInner = front.querySelector('.list-item-media-inner');
-      if (mediaInner) { mediaInner.classList.add('sq-tf__media'); }
-      addToggle(mediaInner || front, 'sq-tf__toggle--open');
-      addToggle(back, 'sq-tf__toggle--close');
-    }
-    setFlipped(false);
-
-    // A link on the back that takes keyboard focus must be visible.
-    back.addEventListener('focusin', function () { setFlipped(true); });
-
-    // Escape turns a pinned card back.
+    // Escape closes the card and returns focus to its button.
     item.addEventListener('keydown', function (event) {
-      if (event.key === 'Escape' && item.classList.contains('is-flipped')) {
-        setFlipped(false, toggles[0]);
+      if (event.key === 'Escape' && item.classList.contains('is-open')) {
+        setOpen(false);
+        toggle.focus();
       }
     });
 
-    // Used by the click-outside handler below.
-    item.sqTeamFlipClose = function () { setFlipped(false); };
+    // Keep the button on the corner of the photo, whatever the photo's width.
+    var media = front.querySelector('.list-item-media-inner') || front.querySelector('.list-item-media');
+    function place() {
+      if (!media) { return; }
+      var card = inner.getBoundingClientRect();
+      var photo = media.getBoundingClientRect();
+      if (!photo.width) { return; }
+      item.style.setProperty('--sq-tf-media-top', Math.max(0, Math.round(photo.top - card.top)) + 'px');
+      item.style.setProperty('--sq-tf-media-right', Math.max(0, Math.round(card.right - photo.right)) + 'px');
+    }
 
+    setOpen(false);
+    place();
+    cards.push({ item: item, close: function () { setOpen(false); }, place: place });
   }
 
   /* ------------------------------------------------------------
-     A click, tap or keyboard focus outside an open card turns it back
+     A click, tap or keyboard focus outside an open card closes it
      ------------------------------------------------------------ */
 
   function closeOthers(event) {
-    var open = document.querySelectorAll('.sq-tf-card.is-flipped');
-    for (var i = 0; i < open.length; i++) {
-      if (!open[i].contains(event.target) && open[i].sqTeamFlipClose) {
-        open[i].sqTeamFlipClose();
+    for (var i = 0; i < cards.length; i++) {
+      if (cards[i].item.classList.contains('is-open') && !cards[i].item.contains(event.target)) {
+        cards[i].close();
       }
     }
+  }
+
+  function placeAll() {
+    for (var i = 0; i < cards.length; i++) { cards[i].place(); }
   }
 
   document.addEventListener('click', closeOthers);
   document.addEventListener('focusin', closeOthers);
+  window.addEventListener('resize', placeAll);
+  window.addEventListener('load', placeAll);
 
   /* ------------------------------------------------------------
      Find the sections and build them
@@ -266,27 +261,28 @@
     if (typeof sections === 'string') { sections = [sections]; }
 
     for (var s = 0; s < sections.length; s++) {
-      var entry = (typeof sections[s] === 'string') ? { id: sections[s] } : (sections[s] || {});
-      if (!entry.id) { continue; }
-      var options = {
-        trigger: entry.trigger || cfg.trigger,
-        button: (entry.button !== undefined) ? entry.button : cfg.button
-      };
+      var id = (typeof sections[s] === 'string') ? sections[s] : (sections[s] || {}).id;
+      if (!id) { continue; }
 
-      var list = document.querySelector('.user-items-list-item-container[data-section-id="' + entry.id + '"]');
+      var list = document.querySelector('.user-items-list-item-container[data-section-id="' + id + '"]');
       if (!list) {
-        if (window.console) { console.warn('[sq-team-flip] no list section with id "' + entry.id + '" on this page'); }
+        if (window.console) { console.warn('[sq-team-flip] no list section with id "' + id + '" on this page. Use the bare id only.'); }
         continue;
       }
       if (!list.classList.contains('user-items-list-simple')) {
-        if (window.console) { console.warn('[sq-team-flip] section "' + entry.id + '" is not a Simple list. Skipped.'); }
+        if (window.console) { console.warn('[sq-team-flip] section "' + id + '" is not a Simple list. Skipped.'); }
         continue;
       }
 
       var items = list.querySelectorAll('.list-item');
-      for (var i = 0; i < items.length; i++) { buildCard(items[i], options); }
       list.classList.add('sq-tf');
-      list.setAttribute('data-sq-tf-trigger', options.trigger === 'hover' ? 'hover' : 'click');
+      for (var i = 0; i < items.length; i++) { buildCard(items[i]); }
+    }
+
+    // The photo's place can shift as images and fonts load.
+    if (window.ResizeObserver && cards.length) {
+      var observer = new ResizeObserver(placeAll);
+      for (var c = 0; c < cards.length; c++) { observer.observe(cards[c].item); }
     }
   }
 

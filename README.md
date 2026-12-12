@@ -1,9 +1,9 @@
 # sq-team-flip
 
-Team cards that flip to show a bio, built on a **native Squarespace 7.1 list section**.
+Team cards that open to show a bio, built on a **native Squarespace 7.1 list section**.
 Photos, names, roles and bios stay in the section editor.
 Repo: <https://github.com/swtldesignco/sq-team-flip> · Version **1.0.0** · Status:
-**awaiting demo approval. Not yet installed on a Squarespace site.**
+**awaiting demo approval. On the staging site only, loaded from `@main`.**
 
 SWTL Design.
 
@@ -13,15 +13,17 @@ SWTL Design.
 
 ## Overview
 
-- Front of the card: photo, name, role. Back of the card: bio and the item's button
-  (LinkedIn or email), if it has one.
-- The plus button on the photo flips the card. The close button, a click outside the
-  card, or Escape turns it back. Opening one card closes any other.
-- Hover does nothing by default. Set `trigger: 'hover'` to also flip on hover and
-  keyboard focus at desktop.
-- The card is as tall as its longer side, so a long bio never gets cut off.
+- The card shows photo, name and role. The bio, and the item's button (LinkedIn or
+  email) if it has one, sit on a colour fill that covers the card when it is open.
+- The plus button on the photo opens the card: the fill rises from the bottom, then the
+  bio fades in. The plus turns clockwise into a close mark.
+- The close mark, a click outside the card, or Escape closes it: the bio fades, the fill
+  drops back down and the mark turns back into a plus. Opening one card closes any other.
+- Hovering anywhere on a card colours the plus in the fill colour. Hover never opens a
+  card.
+- The card is as tall as the longer of its two states, so a long bio never gets cut off.
 - Fonts, sizes and colours come from Site Styles and the section's own settings.
-- With reduced motion on, the card cross-fades.
+- With reduced motion on, the fill and bio fade in. Nothing moves or turns.
 - When the script is absent (for example in the editor), the list section looks and
   edits exactly as Squarespace renders it. The role and bio show together under the name.
 
@@ -36,9 +38,7 @@ Requires the **Core plan or higher** and Squarespace **7.1**.
 <script>
   /* Global settings. Remove any line to use its default. */
   window.sqTeamFlip = {
-    sections: ['SECTION-ID'],
-    trigger: 'click',
-    button: true
+    sections: ['SECTION-ID']
   };
 </script>
 
@@ -74,7 +74,7 @@ on image, title and description. The button is optional.
 | Button (optional) | Back: under the bio |
 
 Type the role, press **Shift + Enter** (or Enter), then type the bio. A person with only
-one line gets no flip and no plus button.
+one line gets no plus button and does not open.
 
 **Find the section id.** On the live page, right-click the section → Inspect. Look for
 `data-section-id="..."` on the `<section>`. Copy **only the value between the quotes**
@@ -94,34 +94,12 @@ Global settings, in `window.sqTeamFlip`:
 
 | Setting | Default | Options | What it does |
 | --- | --- | --- | --- |
-| `sections` | `[]` | array of section ids, or objects | Which list sections become flip cards. Nothing happens when empty. |
-| `trigger` | `'click'` | `'click'`, `'hover'` | `click`: only the plus button flips the card. The close button, a click outside, or Escape turns it back. `hover`: also flips on hover and keyboard focus at desktop; touch screens still use the button. |
-| `button` | `true` | `true`, `false` | Shows the plus button on the photo and the close button on the bio. |
-| `showLabel` | `'Show bio for'` | any text | Screen-reader label of the plus button. The person's name is added. |
-| `hideLabel` | `'Hide bio for'` | any text | Screen-reader label of the close button. The person's name is added. |
+| `sections` | `[]` | array of section ids | Which list sections get the cards. Use the bare `data-section-id` value. Nothing happens when empty. |
+| `showLabel` | `'Show bio for'` | any text | Screen-reader label of the button on a closed card. The person's name is added. |
+| `hideLabel` | `'Hide bio for'` | any text | Screen-reader label of the button on an open card. The person's name is added. |
 
-Per-section settings. Use an object in place of the id:
-
-```html
-<script>
-  window.sqTeamFlip = {
-    sections: [
-      'FIRST-SECTION-ID',
-      { id: 'SECOND-SECTION-ID', trigger: 'hover', button: true }
-    ]
-  };
-</script>
-```
-
-| Per-section key | Default | Options | What it does |
-| --- | --- | --- | --- |
-| `id` | none (required) | section id | The list section. |
-| `trigger` | the global `trigger` | `'click'`, `'hover'` | Overrides the global value for this section. |
-| `button` | the global `button` | `true`, `false` | Overrides the global value for this section. |
-
-With `button: false` and `trigger: 'click'` there is no way to flip a card. Keep the
-button on for `click`. With `button: false` and `trigger: 'hover'`, touch screens cannot
-flip a card.
+There are no per-section settings. Colours, speed and button size are CSS variables
+(Part 2), and can be set per section in Custom CSS.
 
 ## Per-site checklist
 
@@ -130,8 +108,9 @@ flip a card.
 - [ ] Section id is in `sections`.
 - [ ] Live page checked at desktop, tablet (768 to 1024px) and mobile (767px and under).
 - [ ] Longest bio checked on mobile: the card grows, nothing is cut off.
-- [ ] Tab reaches every plus button, Enter flips the card, Escape turns it back.
-- [ ] A click outside an open card turns it back.
+- [ ] Fill colour and bio text colour read well together (Part 2).
+- [ ] Tab reaches every plus button, Enter opens the card, Escape closes it.
+- [ ] A click outside an open card closes it.
 - [ ] Page still reads well in the editor (role and bio under the name).
 
 ---
@@ -139,23 +118,28 @@ flip a card.
 # Part 2: Styling
 
 Columns, spacing, image ratio, text alignment and fonts are set in the section editor and
-Site Styles. The flip itself is tuned with CSS variables. Paste
+Site Styles. The fill, the motion and the button are tuned with CSS variables. Paste
 [`snippets/custom-css-examples.css`](snippets/custom-css-examples.css) into **Custom CSS**
 as its own numbered section and keep only the lines you change.
 
 | Variable | Default | What it does |
 | --- | --- | --- |
-| `--sq-tf-duration` | `0.7s` | Speed of the flip. |
-| `--sq-tf-ease` | `cubic-bezier(0.65, 0, 0.35, 1)` | Easing of the flip. |
-| `--sq-tf-perspective` | `1400px` | Depth. Smaller is more dramatic. |
-| `--sq-tf-back-bg` | `hsla(var(--lightAccent-hsl), 1)` | Background of the bio side. |
-| `--sq-tf-back-color` | `inherit` | Text colour of the bio side. |
-| `--sq-tf-back-padding` | `8%` | Space around the bio. |
-| `--sq-tf-radius` | `0px` | Corner rounding of the bio side. |
-| `--sq-tf-button-size` | `40px` | Size of the plus and close buttons. |
+| `--sq-tf-fill` | `hsla(var(--accent-hsl), 1)` | Colour of the fill that rises over the card. |
+| `--sq-tf-fill-color` | `hsla(var(--white-hsl), 1)` | Colour of the bio text on the fill. |
+| `--sq-tf-duration` | `0.6s` | Speed of the fill and of the plus turning. |
+| `--sq-tf-ease` | `cubic-bezier(0.65, 0, 0.35, 1)` | Easing of the fill. The same curve as sq-cover's `smooth`. |
+| `--sq-tf-bio-duration` | `0.35s` | Speed of the bio fading in. |
+| `--sq-tf-padding` | `8%` | Space around the bio. |
+| `--sq-tf-radius` | `0px` | Corner rounding of the fill. |
+| `--sq-tf-button-size` | `40px` | Size of the button. |
 | `--sq-tf-button-bg` | `hsla(var(--white-hsl), 1)` | Button background. |
-| `--sq-tf-button-color` | `hsla(var(--black-hsl), 1)` | Button icon and focus ring colour. |
+| `--sq-tf-button-color` | `hsla(var(--black-hsl), 1)` | Plus colour at rest, and the focus ring colour. |
+| `--sq-tf-button-active-color` | `var(--sq-tf-fill)` | Plus colour when the card is hovered, and close mark colour when it is open. |
 | `--sq-tf-button-offset` | `12px` | Distance of the button from the corner. |
+| `--sq-tf-button-turn` | `135deg` | How far the plus turns to become the close mark. Use `45deg` for a shorter turn. A plus only becomes an x at 45, 135, 225 degrees and so on. |
+
+The fill uses the site's accent colour with white text. If the accent is a light colour,
+set `--sq-tf-fill-color` to the site's black, or pick another palette colour for the fill.
 
 Custom CSS runs an old LESS compiler. Wrap `hsla(var(...))` and `calc(var(...))` values
 in `~"..."`, as the snippet does.
@@ -191,32 +175,33 @@ Native markup (Squarespace, unchanged in the editor):
 After the script runs:
 
 ```html
-<ul class="user-items-list-item-container user-items-list-simple sq-tf" data-sq-tf-trigger="click">
+<ul class="user-items-list-item-container user-items-list-simple sq-tf">
   <li class="list-item sq-tf-card sq-tf-card--has-bio">
     <div class="sq-tf__inner">
-      <div class="sq-tf__face sq-tf__front">
+      <div class="sq-tf__front">
         <!-- the native media and content, moved here -->
-        <!-- inside .list-item-media-inner: -->
-        <button class="sq-tf__toggle sq-tf__toggle--open" aria-expanded="false" aria-label="Show bio for Name"></button>
         <!-- the description now holds only: -->
         <p class="sq-tf__role">Role</p>
       </div>
-      <div class="sq-tf__face sq-tf__back">
-        <button class="sq-tf__toggle sq-tf__toggle--close" aria-expanded="false" aria-label="Hide bio for Name"></button>
-        <div class="sq-tf__bio list-item-content__description">
-          <p>Bio</p>
+      <button class="sq-tf__toggle" aria-expanded="false" aria-label="Show bio for Name"></button>
+      <div class="sq-tf__back" inert>
+        <span class="sq-tf__fill" aria-hidden="true"></span>
+        <div class="sq-tf__panel">
+          <div class="sq-tf__bio list-item-content__description">
+            <p>Bio</p>
+          </div>
+          <!-- the item's button wrapper, if it has one -->
         </div>
-        <!-- the item's button wrapper, if it has one -->
       </div>
     </div>
   </li>
 </ul>
 ```
 
-State classes: `is-flipped` on the `li` when a card is open. In `click` mode the side
-facing away is `inert`, so Tab skips it.
-In `hover` mode the hover and focus flip is CSS only, inside
-`@media (hover: hover) and (pointer: fine)`.
+State class: `is-open` on the `li`. A closed bio is `inert`, so Tab skips it.
+The script sets `--sq-tf-media-top` and `--sq-tf-media-right` on each `li`, so the button
+sits on the corner of the photo. When the card is open the button moves to the corner of
+the card.
 
 ## Global settings
 
@@ -239,10 +224,10 @@ The component fires no events.
 
 | Problem | Check |
 | --- | --- |
-| Nothing flips | You are on the live page, not the editor. The section id in `sections` matches `data-section-id`. The browser console shows a `[sq-team-flip]` warning when the id is not found. |
+| Nothing opens | You are on the live page, not the editor. The section id in `sections` matches `data-section-id`. The browser console shows a `[sq-team-flip]` warning when the id is not found. |
 | Console says "is not a Simple list" | Change the section design to Simple list. Carousels and banner slideshows are skipped. |
 | A card has no plus button | Its description has one line only. Add a line break and the bio. |
-| Bio side is the wrong colour | Set `--sq-tf-back-bg` in Custom CSS. Keep the `~"..."` wrapper. |
+| Fill is the wrong colour, or the bio is hard to read | Set `--sq-tf-fill` and `--sq-tf-fill-color` in Custom CSS. Keep the `~"..."` wrapper. |
 | `@1` link returns 404 | `1.0.0` is not tagged yet. |
 
 ## Deployed on
@@ -251,13 +236,18 @@ No sites yet.
 
 ## Open items
 
-- **Not installed on a Squarespace site.** It was checked against the staging
-  `team-test` page (4 people, desktop, tablet, mobile) by loading the files into the live
-  page from a test browser. The Code Injection install itself has not been done.
+- **Staging only.** The first (flip) version was installed on the staging `team-test`
+  page through Page Header Code Injection and worked. The current fill version was
+  checked against the same page (4 people, desktop, tablet, mobile) by loading the files
+  into the live page from a test browser.
+- **The name.** The card no longer flips. The repo and class names keep `sq-team-flip`
+  and `sq-tf` for now.
+- **`inert`.** Browsers from before 2023 ignore it. There the closed bio's links can
+  still take keyboard focus while hidden.
 - **Item button class names are unverified.** No item on the staging page has a button.
   The script looks for `.list-item-content__button-wrapper` and
   `.list-item-content__button-container`. Add a button to one person and check that it
-  moves to the bio side.
+  shows under the bio.
 - **Site animations.** Squarespace adds a `preFade` class to list text. Moved text kept
   showing on the staging page, but other animation styles have not been checked.
 - **Role as its own paragraph (Enter).** Passes a scripted check on the demo page. The

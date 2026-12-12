@@ -1,25 +1,27 @@
 /* ============================================================
-   NN. TEAM FLIP CARDS (sq-team-flip)
+   NN. TEAM CARDS (sq-team-flip)
    Paste in Custom CSS as its own numbered section.
    Delete any line you do not need. Each line shows the default.
    Squarespace Custom CSS runs LESS: keep the ~"..." wrappers.
    ============================================================ */
 
 .sq-tf {
-  /* Speed of the flip */
-  --sq-tf-duration: 0.7s;
+  /* The fill that rises over the card, from the site palette */
+  --sq-tf-fill: ~"hsla(var(--accent-hsl), 1)";
 
-  /* Depth of the flip. Smaller is more dramatic. */
-  --sq-tf-perspective: 1400px;
+  /* The bio text on the fill */
+  --sq-tf-fill-color: ~"hsla(var(--white-hsl), 1)";
 
-  /* Bio side: background and text colour, from the site palette */
-  --sq-tf-back-bg: ~"hsla(var(--lightAccent-hsl), 1)";
-  --sq-tf-back-color: inherit;
+  /* Speed of the fill and of the plus turning */
+  --sq-tf-duration: 0.6s;
 
-  /* Bio side: space around the text */
-  --sq-tf-back-padding: 8%;
+  /* Speed of the bio fading in */
+  --sq-tf-bio-duration: 0.35s;
 
-  /* Bio side: corner rounding */
+  /* Space around the bio */
+  --sq-tf-padding: 8%;
+
+  /* Corner rounding of the fill */
   --sq-tf-radius: 0px;
 
   /* Plus button */
@@ -27,12 +29,15 @@
   --sq-tf-button-bg: ~"hsla(var(--white-hsl), 1)";
   --sq-tf-button-color: ~"hsla(var(--black-hsl), 1)";
   --sq-tf-button-offset: 12px;
+
+  /* How far the plus turns to become the close mark */
+  --sq-tf-button-turn: 135deg;
 }
 
-/* Example: accent-coloured bio side with white text */
+/* Example: dark fill with white text */
 /*
 .sq-tf {
-  --sq-tf-back-bg: ~"hsla(var(--accent-hsl), 1)";
-  --sq-tf-back-color: ~"hsla(var(--white-hsl), 1)";
+  --sq-tf-fill: ~"hsla(var(--darkAccent-hsl), 1)";
+  --sq-tf-fill-color: ~"hsla(var(--white-hsl), 1)";
 }
 */
