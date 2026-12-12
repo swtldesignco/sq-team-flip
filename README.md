@@ -3,7 +3,7 @@
 Team cards that open to show a bio, built on a **native Squarespace 7.1 list section**.
 Photos, names, roles and bios stay in the section editor.
 Repo: <https://github.com/swtldesignco/sq-team-flip> · Version **1.0.0** · Status:
-**awaiting demo approval. On the staging site only, loaded from `@main`.**
+**released (1.0.0, Dec 12, 2026). Running on the Marginalia staging site.**
 
 SWTL Design.
 
@@ -56,8 +56,13 @@ Requires the **Core plan or higher** and Squarespace **7.1**.
 4. Save. Check the **live** page with `?noredirect`. Code injection does not run in the
    editor.
 
-`@1` follows the latest `1.x` tag. Never use `@latest`. Until `1.0.0` is tagged, `@1`
-does not resolve.
+`@1` follows the latest `1.x` tag. Never use `@latest`. A new `1.x` release reaches sites
+on `@1` within about 12 hours (jsDelivr's cache), and a visitor's browser can keep the old
+copy for up to a week.
+
+To test a change before it is released, point both links at the exact version instead of
+`@1`, for example `@be4a91c8bc946a8f2d0d5937307ce8bc8e02033b` (a commit id from the repo). That
+address is new, so no cache holds an old copy. Switch back to `@1` once it is released.
 
 If more than one page has a team section, put the same snippet in **Settings → Advanced →
 Code Injection → Footer** instead and list every section id.
@@ -328,18 +333,19 @@ The component fires no events.
 | Console says "is not a Simple list" | Change the section design to Simple list. Carousels and banner slideshows are skipped. |
 | A card has no plus button | Its description has one line only. Add a line break and the bio. |
 | Fill is the wrong colour, or the bio is hard to read | Set `--sq-tf-fill` and `--sq-tf-fill-color` in Custom CSS. Keep the `~"..."` wrapper. |
-| `@1` link returns 404 | `1.0.0` is not tagged yet. |
+| A change does not show on the live site | jsDelivr and the browser cache `@1`. Wait up to 12 hours and hard-reload, or test with the exact version (Step 1). |
 
 ## Deployed on
 
-No sites yet.
+| Site | Page | Version | Notes |
+| --- | --- | --- | --- |
+| Marginalia (staging) | `team-test` | exact commit, moving to `@1` | Test page. Social Links block on the page for comparison. |
 
 ## Open items
 
-- **Staging only.** The first (flip) version was installed on the staging `team-test`
-  page through Page Header Code Injection and worked. The current fill version was
-  checked against the same page (4 people, desktop, tablet, mobile) by loading the files
-  into the live page from a test browser.
+- **Staging only so far.** Installed on the staging `team-test` page through Page Header
+  Code Injection and reviewed there (4 people, desktop, tablet, mobile). Not yet on a
+  client site.
 - **Icons come from Squarespace's icon file.** If Squarespace moves or renames it, the
   icons fall back to outlines. X, TikTok and the globe are not in that file, so
   they are simple outlines drawn for the plugin.
@@ -358,6 +364,7 @@ No sites yet.
 - **Role as its own paragraph (Enter).** Passes a scripted check on the demo page. The
   staging page only has the Shift + Enter form.
 - **Chrome only.** Safari, Firefox and real phones have not been checked.
-- **Squarespace LESS version unknown.** The Custom CSS snippet follows the `~"..."` rule
-  but has not been pasted into a site.
+- **Custom CSS snippet.** The corner settings were pasted into the staging site's Custom
+  CSS and saved. The rest of the snippet follows the same `~"..."` rule but has not been
+  pasted into a site.
 - **Filter chips** (by team or office) are not built. Phase 2, only if asked.

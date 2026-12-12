@@ -1,8 +1,8 @@
 # Changelog
 
-## 1.0.0 (unreleased)
+## 1.0.0 (2026-12-12)
 
-First build. Awaiting demo approval. Not tagged.
+First release.
 
 - Bio cards on a native Simple list section. Content stays in the section editor.
 - Description split: first line is the role, the rest is the bio.
