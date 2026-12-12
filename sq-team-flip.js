@@ -80,10 +80,12 @@
   };
 
   // Outlines for types the Squarespace set does not have (or only has an old version of).
+  // "site" is a web address with nothing after the domain: a globe.
   var OUTLINES = {
     phone: '<path d="M5 4h3.5l1.8 4.6-2.3 1.4a11 11 0 0 0 6 6l1.4-2.3L20 15.5V19a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
     x: '<path d="M4 4h4.5L20 20h-4.5zM19.5 4l-6.4 7.3M4.5 20l6.4-7.3"/>',
     tiktok: '<path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3c.4 2.6 2.4 4.6 5 4.8"/>',
+    site: '<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>',
     web: '<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>',
     email: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/>'
   };
@@ -116,7 +118,7 @@
   ];
 
   var NAMES = {
-    email: 'Email', phone: 'Phone', web: 'Website', linkedin: 'LinkedIn', instagram: 'Instagram',
+    email: 'Email', phone: 'Phone', site: 'Website', web: 'Website', linkedin: 'LinkedIn', instagram: 'Instagram',
     facebook: 'Facebook', x: 'X', youtube: 'YouTube', tiktok: 'TikTok', pinterest: 'Pinterest', vimeo: 'Vimeo'
   };
 
@@ -124,14 +126,21 @@
     if (/^mailto:/i.test(href)) { return 'email'; }
     if (/^tel:/i.test(href)) { return 'phone'; }
     var host = '';
-    try { host = new URL(href, document.baseURI).hostname.toLowerCase(); } catch (e) { return 'web'; }
+    var path = '/';
+    try {
+      var url = new URL(href, document.baseURI);
+      host = url.hostname.toLowerCase();
+      path = url.pathname;
+    } catch (e) { return 'web'; }
     for (var i = 0; i < SERVICES.length; i++) {
       for (var j = 0; j < SERVICES[i][1].length; j++) {
         var end = SERVICES[i][1][j];
         if (host === end || host.slice(-(end.length + 1)) === '.' + end) { return SERVICES[i][0]; }
       }
     }
-    return 'web';
+    // A site's home page (nothing after the domain) gets a globe.
+    // A link to a page within a site gets Squarespace's link icon.
+    return (path === '' || path === '/') ? 'site' : 'web';
   }
 
   function outlineSvg(type) {

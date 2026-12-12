@@ -290,6 +290,12 @@
   transform: scale(0.8);
 }
 
+/* The globe sits beside Squarespace's solid icons: fuller and heavier. */
+.sq-tf.sq-tf .sq-tf-card .sq-tf__links .sq-tf__link--site .sq-tf__glyph--outline {
+  stroke-width: var(--sq-tf-globe-weight, 2px);
+  transform: scale(1.08);
+}
+
 .sq-tf.sq-tf .sq-tf-card .sq-tf__links .sq-tf__link:hover,
 .sq-tf.sq-tf .sq-tf-card .sq-tf__links .sq-tf__link:focus-visible {
   color: var(--sq-tf-icon-hover-color);

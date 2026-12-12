@@ -88,7 +88,8 @@ becomes an icon:
 | `mailto:` | Squarespace email icon |
 | LinkedIn, Instagram, Facebook, YouTube, Pinterest, Vimeo, Behance, Dribbble, GitHub, Spotify, SoundCloud, Medium, Tumblr, Flickr, Houzz, Yelp, Tripadvisor, Reddit, Twitch, VSCO, Snapchat | That service's Squarespace icon |
 | X (Twitter), TikTok, `tel:` | A simple outline drawn by the plugin (not in Squarespace's set) |
-| Any other web address | Squarespace link icon (the same one a native block uses for a website) |
+| A site's home page, nothing after the domain (`example.com`) | Globe, drawn by the plugin to sit with Squarespace's icons |
+| A page within a site (`example.com/about`) | Squarespace link icon (the chain link a native block uses for a website) |
 
 The linked word becomes the icon's label for screen readers. A link inside a sentence
 stays in the bio as a normal text link. A person with only
@@ -181,6 +182,7 @@ Link icons:
 | `--sq-tf-icon-border-width` | `0px` | Border around each icon. |
 | `--sq-tf-icon-border-color` | `currentColor` | Border colour. |
 | `--sq-tf-icon-weight` | `1.6px` | Line weight of the few outline icons (X, TikTok, phone). |
+| `--sq-tf-globe-weight` | `2px` | Line weight of the globe. |
 
 The icons load from Squarespace's icon file
 (`assets.squarespace.com/universal/svg/social-accounts.svg`), the same file a native
@@ -297,8 +299,8 @@ No sites yet.
   checked against the same page (4 people, desktop, tablet, mobile) by loading the files
   into the live page from a test browser.
 - **Icons come from Squarespace's icon file.** If Squarespace moves or renames it, the
-  icons fall back to outlines. X and TikTok are not in that file, so they are simple
-  outlines drawn for the plugin.
+  icons fall back to outlines. X, TikTok and the globe are not in that file, so
+  they are simple outlines drawn for the plugin.
 - **Icons do not show in the editor.** The script builds them, and scripts do not run in
   the editor. There the links show as normal text links in the description.
 - **The name.** The card no longer flips. The repo and class names keep `sq-team-flip`

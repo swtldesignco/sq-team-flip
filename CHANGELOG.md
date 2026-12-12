@@ -13,6 +13,8 @@ First build. Awaiting demo approval. Not tagged.
 - Email, social and website links on their own line in the bio become icons under the
   role, visible in both states and aligned with the text. Icons are Squarespace's own
   social icon set. Closed they use the fill colour; hover inverts.
+- A web address with nothing after the domain gets a globe; a deeper link gets
+  Squarespace's link icon.
 - Smaller plus button (30px) with CSS variables for circle size, icon size, line weight,
   fill and border.
 - Reduced motion uses a short fade.
