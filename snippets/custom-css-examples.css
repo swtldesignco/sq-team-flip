@@ -26,6 +26,7 @@
   --sq-tf-image-hover-radius: 0px;
   --sq-tf-radius: 0px;
   --sq-tf-hover-radius: 0px;
+  --sq-tf-open-radius: 0px;
   --sq-tf-radius-duration: 0.35s;
 
   /* Plus button: circle size, icon size and line weight */
@@ -98,6 +99,7 @@
   --sq-tf-image-hover-radius: 20px;
   --sq-tf-radius: 4px;
   --sq-tf-hover-radius: 20px;
+  --sq-tf-open-radius: 20px;
 }
 */
 

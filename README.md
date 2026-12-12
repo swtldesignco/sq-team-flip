@@ -153,6 +153,7 @@ as its own numbered section and keep only the lines you change.
 | `--sq-tf-image-hover-radius` | same as `--sq-tf-image-radius` | Corner rounding of the photo while the card is hovered. |
 | `--sq-tf-radius` | `0px` | Corner rounding of the fill (the open card). |
 | `--sq-tf-hover-radius` | same as `--sq-tf-radius` | Corner rounding of the fill while the card is hovered. |
+| `--sq-tf-open-radius` | same as `--sq-tf-hover-radius` | Corner rounding of the fill while the card is open, hovered or not. |
 | `--sq-tf-radius-duration` | `0.35s` | Speed of the change between the two corner values. |
 | `--sq-tf-button-size` | `30px` | Size of the button's circle. |
 | `--sq-tf-button-icon-size` | `14px` | Size of the plus / close mark. |
@@ -224,6 +225,9 @@ Fonts (the typeface itself) stay in Site Styles.
 
 The fill uses the site's accent colour with white text. If the accent is a light colour,
 set `--sq-tf-fill-color` to the site's black, or pick another palette colour for the fill.
+
+Values set on `.sq-tf` in Custom CSS always win over the plugin's defaults; no
+`!important` is needed.
 
 Custom CSS runs an old LESS compiler. Wrap `hsla(var(...))` and `calc(var(...))` values
 in `~"..."`, as the snippet does.

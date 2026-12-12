@@ -17,7 +17,9 @@ First build. Awaiting demo approval. Not tagged.
   Squarespace's link icon.
 - Smaller plus button (30px) with CSS variables for circle size, icon size, line weight,
   fill and border.
-- Corner rounding for the photo and the fill, with separate values while hovered.
+- Corner rounding for the photo and the fill, with separate values while hovered and
+  while open.
+- Plugin defaults have no selector weight, so Custom CSS values win without `!important`.
 - Optional text settings for the name, role and bio (size, weight, colour, line height,
   letter spacing, case). Only the ones set take effect; the rest keep Site Styles.
 - Reduced motion uses a short fade.
