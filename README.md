@@ -200,8 +200,7 @@ After the script runs:
 
 State class: `is-open` on the `li`. A closed bio is `inert`, so Tab skips it.
 The script sets `--sq-tf-media-top` and `--sq-tf-media-right` on each `li`, so the button
-sits on the corner of the photo. When the card is open the button moves to the corner of
-the card.
+sits on the corner of the photo. It stays there in both states: only the icon turns.
 
 ## Global settings
 

@@ -80,7 +80,7 @@
   box-sizing: border-box;
   /* The top padding clears the button. */
   padding: var(--sq-tf-padding);
-  padding-top: calc(var(--sq-tf-button-size) + (var(--sq-tf-button-offset) * 2));
+  padding-top: calc(var(--sq-tf-media-top, 0px) + var(--sq-tf-button-size) + (var(--sq-tf-button-offset) * 2));
   pointer-events: none;
 }
 
@@ -157,7 +157,7 @@
   border: 0;
   border-radius: 50%;
   cursor: pointer;
-  transition: color 0.25s ease, top var(--sq-tf-duration) var(--sq-tf-ease), right var(--sq-tf-duration) var(--sq-tf-ease);
+  transition: color 0.25s ease;
 }
 
 .sq-tf .sq-tf__toggle svg {
@@ -167,10 +167,8 @@
 }
 
 /* Open: the plus turns clockwise into a close mark, and turns back on close.
-   If the photo is narrower than the card, the button slides to the card's corner. */
+   The button itself never moves: it stays on the photo's corner. */
 .sq-tf .sq-tf-card.is-open .sq-tf__toggle {
-  top: var(--sq-tf-button-offset);
-  right: var(--sq-tf-button-offset);
   color: var(--sq-tf-button-active-color);
 }
 
@@ -213,7 +211,6 @@
     transition: opacity 0.2s linear;
   }
 
-  .sq-tf .sq-tf__toggle,
   .sq-tf .sq-tf__toggle svg {
     transition: none;
   }
