@@ -149,7 +149,11 @@ as its own numbered section and keep only the lines you change.
 | `--sq-tf-ease` | `cubic-bezier(0.65, 0, 0.35, 1)` | Easing of the fill. The same curve as sq-cover's `smooth`. |
 | `--sq-tf-bio-duration` | `0.35s` | Speed of the bio fading in. |
 | `--sq-tf-padding` | `8%` | Space around the bio. |
-| `--sq-tf-radius` | `0px` | Corner rounding of the fill. |
+| `--sq-tf-image-radius` | `0px` | Corner rounding of the photo. |
+| `--sq-tf-image-hover-radius` | same as `--sq-tf-image-radius` | Corner rounding of the photo while the card is hovered. |
+| `--sq-tf-radius` | `0px` | Corner rounding of the fill (the open card). |
+| `--sq-tf-hover-radius` | same as `--sq-tf-radius` | Corner rounding of the fill while the card is hovered. |
+| `--sq-tf-radius-duration` | `0.35s` | Speed of the change between the two corner values. |
 | `--sq-tf-button-size` | `30px` | Size of the button's circle. |
 | `--sq-tf-button-icon-size` | `14px` | Size of the plus / close mark. |
 | `--sq-tf-button-icon-weight` | `2px` | Line weight of the plus / close mark. |

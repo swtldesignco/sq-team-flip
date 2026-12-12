@@ -23,7 +23,14 @@
 
   /* The bio panel */
   --sq-tf-padding: 8%;
+
+  /* Rounded corners: the photo, and the colour fill (the open card).
+     Each has a value at rest and a value while the card is hovered. */
+  --sq-tf-image-radius: 0px;
+  --sq-tf-image-hover-radius: var(--sq-tf-image-radius);
   --sq-tf-radius: 0px;
+  --sq-tf-hover-radius: var(--sq-tf-radius);
+  --sq-tf-radius-duration: 0.35s;
 
   /* The plus button: circle size, icon size and line weight */
   --sq-tf-button-size: 30px;
@@ -139,7 +146,7 @@
   /* Closed: clipped away to the bottom edge. */
   clip-path: inset(100% 0 0 0);
   /* Closing: the fill waits for the text to fade, then drops. */
-  transition: clip-path var(--sq-tf-duration) var(--sq-tf-ease) 0.1s;
+  transition: clip-path var(--sq-tf-duration) var(--sq-tf-ease) 0.1s, border-radius var(--sq-tf-radius-duration) ease 0s;
 }
 
 .sq-tf .sq-tf__panel {
@@ -163,6 +170,27 @@
   margin-bottom: 0;
 }
 
+/* Rounded corners on the photo */
+.sq-tf .sq-tf-card .list-item-media-inner img,
+.sq-tf .sq-tf-card .list-item-media img {
+  border-radius: var(--sq-tf-image-radius);
+  transition: border-radius var(--sq-tf-radius-duration) ease;
+}
+
+/* While the card is hovered: the hover corner values */
+@media (hover: hover) and (pointer: fine) {
+
+  .sq-tf .sq-tf-card:hover .list-item-media-inner img,
+  .sq-tf .sq-tf-card:hover .list-item-media img {
+    border-radius: var(--sq-tf-image-hover-radius);
+  }
+
+  .sq-tf .sq-tf-card:hover .sq-tf__fill {
+    border-radius: var(--sq-tf-hover-radius);
+  }
+
+}
+
 /* Open */
 .sq-tf .sq-tf-card.is-open .sq-tf__back {
   pointer-events: auto;
@@ -170,7 +198,7 @@
 
 .sq-tf .sq-tf-card.is-open .sq-tf__fill {
   clip-path: inset(0 0 0 0);
-  transition-delay: 0s;
+  transition-delay: 0s, 0s;
 }
 
 .sq-tf .sq-tf-card.is-open .sq-tf__panel {

@@ -21,8 +21,12 @@
   /* Space around the bio */
   --sq-tf-padding: 8%;
 
-  /* Corner rounding of the fill */
+  /* Corner rounding: photo and fill (open card), at rest and while hovered */
+  --sq-tf-image-radius: 0px;
+  --sq-tf-image-hover-radius: 0px;
   --sq-tf-radius: 0px;
+  --sq-tf-hover-radius: 0px;
+  --sq-tf-radius-duration: 0.35s;
 
   /* Plus button: circle size, icon size and line weight */
   --sq-tf-button-size: 30px;
@@ -84,5 +88,15 @@
   --sq-tf-icon-size: 16px;
   --sq-tf-icon-padding: 8px;
   --sq-tf-icon-border-width: 1px;
+}
+*/
+
+/* Example: corners round up while a card is hovered */
+/*
+.sq-tf {
+  --sq-tf-image-radius: 4px;
+  --sq-tf-image-hover-radius: 20px;
+  --sq-tf-radius: 4px;
+  --sq-tf-hover-radius: 20px;
 }
 */
