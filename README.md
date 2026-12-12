@@ -193,6 +193,35 @@ The icons load from Squarespace's icon file
 Social Links block uses. If it cannot load, email and web links fall back to simple
 outlines.
 
+Text (all optional):
+
+Each text setting only takes effect when you set it. Anything you leave out keeps the
+Site Styles value, including Squarespace's responsive sizing. Values set inside a media
+query (for example smaller text on phones) are picked up when the screen size changes.
+
+| Variable | Applies to | Example |
+| --- | --- | --- |
+| `--sq-tf-name-size` | Name: font size | `1.6rem` |
+| `--sq-tf-name-weight` | Name: weight | `500` |
+| `--sq-tf-name-color` | Name: colour | `~"hsla(var(--black-hsl), 1)"` |
+| `--sq-tf-name-line-height` | Name: line height | `1.2` |
+| `--sq-tf-name-spacing` | Name: letter spacing | `-0.01em` |
+| `--sq-tf-name-transform` | Name: case | `uppercase` |
+| `--sq-tf-role-size` | Role: font size | `0.85rem` |
+| `--sq-tf-role-weight` | Role: weight | `400` |
+| `--sq-tf-role-color` | Role: colour | `~"hsla(var(--darkAccent-hsl), 1)"` |
+| `--sq-tf-role-line-height` | Role: line height | `1.4` |
+| `--sq-tf-role-spacing` | Role: letter spacing | `0.08em` |
+| `--sq-tf-role-transform` | Role: case | `uppercase` |
+| `--sq-tf-bio-size` | Bio: font size | `0.95rem` |
+| `--sq-tf-bio-weight` | Bio: weight | `400` |
+| `--sq-tf-bio-color` | Bio: colour on the fill (default: `--sq-tf-fill-color`) | `~"hsla(var(--white-hsl), 1)"` |
+| `--sq-tf-bio-line-height` | Bio: line height | `1.7` |
+| `--sq-tf-bio-spacing` | Bio: letter spacing | `0` |
+| `--sq-tf-bio-transform` | Bio: case | `none` |
+
+Fonts (the typeface itself) stay in Site Styles.
+
 The fill uses the site's accent colour with white text. If the accent is a light colour,
 set `--sq-tf-fill-color` to the site's black, or pick another palette colour for the fill.
 
@@ -256,6 +285,11 @@ After the script runs:
   </li>
 </ul>
 ```
+
+Text settings: for each text variable that is set, the script adds a class to the list,
+for example `sq-tf--name-size`, and that class turns on the matching rule. The rules use
+`!important` to outrank Squarespace's own list text sizes, but only when you have set a
+value.
 
 State class: `is-open` on the `li`. A closed bio is `inert`, so Tab skips it. A card with
 icons also gets `sq-tf-card--has-links`. The icons sit above the fill (`z-index: 3`), and

@@ -348,7 +348,91 @@
 }
 
 /* ------------------------------------------------------------
-   6. Reduced motion: a short fade, nothing moves or turns
+   6. Text settings (all optional)
+   Each rule is on only when its variable is set in Custom CSS
+   (the script adds the class). Anything not set keeps Site Styles.
+   !important is needed to outrank Squarespace's own list text sizes.
+   ------------------------------------------------------------ */
+
+.sq-tf.sq-tf--name-size .sq-tf-card .list-item-content__title {
+  font-size: var(--sq-tf-name-size) !important;
+}
+
+.sq-tf.sq-tf--name-weight .sq-tf-card .list-item-content__title {
+  font-weight: var(--sq-tf-name-weight) !important;
+}
+
+.sq-tf.sq-tf--name-color .sq-tf-card .list-item-content__title {
+  color: var(--sq-tf-name-color) !important;
+}
+
+.sq-tf.sq-tf--name-line-height .sq-tf-card .list-item-content__title {
+  line-height: var(--sq-tf-name-line-height) !important;
+}
+
+.sq-tf.sq-tf--name-spacing .sq-tf-card .list-item-content__title {
+  letter-spacing: var(--sq-tf-name-spacing) !important;
+}
+
+.sq-tf.sq-tf--name-transform .sq-tf-card .list-item-content__title {
+  text-transform: var(--sq-tf-name-transform) !important;
+}
+
+.sq-tf.sq-tf--role-size .sq-tf-card .sq-tf__role {
+  font-size: var(--sq-tf-role-size) !important;
+}
+
+.sq-tf.sq-tf--role-weight .sq-tf-card .sq-tf__role {
+  font-weight: var(--sq-tf-role-weight) !important;
+}
+
+.sq-tf.sq-tf--role-color .sq-tf-card .sq-tf__role {
+  color: var(--sq-tf-role-color) !important;
+}
+
+.sq-tf.sq-tf--role-line-height .sq-tf-card .sq-tf__role {
+  line-height: var(--sq-tf-role-line-height) !important;
+}
+
+.sq-tf.sq-tf--role-spacing .sq-tf-card .sq-tf__role {
+  letter-spacing: var(--sq-tf-role-spacing) !important;
+}
+
+.sq-tf.sq-tf--role-transform .sq-tf-card .sq-tf__role {
+  text-transform: var(--sq-tf-role-transform) !important;
+}
+
+.sq-tf.sq-tf--bio-size .sq-tf-card .sq-tf__bio,
+.sq-tf.sq-tf--bio-size .sq-tf-card .sq-tf__bio p {
+  font-size: var(--sq-tf-bio-size) !important;
+}
+
+.sq-tf.sq-tf--bio-weight .sq-tf-card .sq-tf__bio,
+.sq-tf.sq-tf--bio-weight .sq-tf-card .sq-tf__bio p {
+  font-weight: var(--sq-tf-bio-weight) !important;
+}
+
+.sq-tf.sq-tf--bio-color .sq-tf-card .sq-tf__panel {
+  color: var(--sq-tf-bio-color) !important;
+}
+
+.sq-tf.sq-tf--bio-line-height .sq-tf-card .sq-tf__bio,
+.sq-tf.sq-tf--bio-line-height .sq-tf-card .sq-tf__bio p {
+  line-height: var(--sq-tf-bio-line-height) !important;
+}
+
+.sq-tf.sq-tf--bio-spacing .sq-tf-card .sq-tf__bio,
+.sq-tf.sq-tf--bio-spacing .sq-tf-card .sq-tf__bio p {
+  letter-spacing: var(--sq-tf-bio-spacing) !important;
+}
+
+.sq-tf.sq-tf--bio-transform .sq-tf-card .sq-tf__bio,
+.sq-tf.sq-tf--bio-transform .sq-tf-card .sq-tf__bio p {
+  text-transform: var(--sq-tf-bio-transform) !important;
+}
+
+/* ------------------------------------------------------------
+   7. Reduced motion: a short fade, nothing moves or turns
    ------------------------------------------------------------ */
 
 @media (prefers-reduced-motion: reduce) {

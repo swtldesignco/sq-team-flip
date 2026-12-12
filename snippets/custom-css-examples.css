@@ -100,3 +100,39 @@
   --sq-tf-hover-radius: 20px;
 }
 */
+
+/* Text (all optional). Only the lines you keep take effect.
+   Anything left out keeps the Site Styles value. */
+/*
+.sq-tf {
+  --sq-tf-name-size: 1.6rem;
+  --sq-tf-name-weight: 500;
+  --sq-tf-name-color: ~"hsla(var(--black-hsl), 1)";
+  --sq-tf-name-line-height: 1.2;
+  --sq-tf-name-spacing: -0.01em;
+  --sq-tf-name-transform: none;
+
+  --sq-tf-role-size: 0.85rem;
+  --sq-tf-role-weight: 400;
+  --sq-tf-role-color: ~"hsla(var(--darkAccent-hsl), 1)";
+  --sq-tf-role-line-height: 1.4;
+  --sq-tf-role-spacing: 0.08em;
+  --sq-tf-role-transform: uppercase;
+
+  --sq-tf-bio-size: 0.95rem;
+  --sq-tf-bio-weight: 400;
+  --sq-tf-bio-color: ~"hsla(var(--white-hsl), 1)";
+  --sq-tf-bio-line-height: 1.7;
+  --sq-tf-bio-spacing: 0;
+  --sq-tf-bio-transform: none;
+}
+*/
+
+/* Example: smaller name on phones */
+/*
+@media (max-width: 767px) {
+  .sq-tf {
+    --sq-tf-name-size: 1.25rem;
+  }
+}
+*/

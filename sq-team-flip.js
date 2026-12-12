@@ -536,6 +536,35 @@
   window.addEventListener('load', placeAll);
 
   /* ------------------------------------------------------------
+     Text settings
+     A text variable (for example --sq-tf-name-size) only takes effect when
+     it is set in Custom CSS. The script looks for each one and turns on its
+     rule, so anything not set keeps the Site Styles value exactly.
+     ------------------------------------------------------------ */
+
+  var TEXT_PARTS = ['name', 'role', 'bio'];
+  var TEXT_PROPS = ['size', 'weight', 'color', 'line-height', 'spacing', 'transform'];
+  var lists = [];
+
+  function applyText(list) {
+    var style = window.getComputedStyle(list);
+    for (var p = 0; p < TEXT_PARTS.length; p++) {
+      for (var q = 0; q < TEXT_PROPS.length; q++) {
+        var name = TEXT_PARTS[p] + '-' + TEXT_PROPS[q];
+        var value = style.getPropertyValue('--sq-tf-' + name).trim();
+        list.classList.toggle('sq-tf--' + name, value !== '');
+      }
+    }
+  }
+
+  function applyTextAll() {
+    for (var i = 0; i < lists.length; i++) { applyText(lists[i]); }
+  }
+
+  // Values set inside a media query can change with the screen width.
+  window.addEventListener('resize', function () { window.requestAnimationFrame(applyTextAll); });
+
+  /* ------------------------------------------------------------
      Find the sections and build them
      ------------------------------------------------------------ */
 
@@ -559,6 +588,8 @@
 
       var items = list.querySelectorAll('.list-item');
       list.classList.add('sq-tf');
+      if (lists.indexOf(list) === -1) { lists.push(list); }
+      applyText(list);
       for (var i = 0; i < items.length; i++) { buildCard(items[i]); }
     }
 

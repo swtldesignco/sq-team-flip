@@ -18,6 +18,8 @@ First build. Awaiting demo approval. Not tagged.
 - Smaller plus button (30px) with CSS variables for circle size, icon size, line weight,
   fill and border.
 - Corner rounding for the photo and the fill, with separate values while hovered.
+- Optional text settings for the name, role and bio (size, weight, colour, line height,
+  letter spacing, case). Only the ones set take effect; the rest keep Site Styles.
 - Reduced motion uses a short fade.
 - Card height follows the longer state. No fixed heights.
 - Demo on a mock of the native list section. Checked against the staging `team-test`
