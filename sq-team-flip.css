@@ -25,13 +25,39 @@
   --sq-tf-padding: 8%;
   --sq-tf-radius: 0px;
 
-  /* The plus button */
-  --sq-tf-button-size: 40px;
+  /* The plus button: circle size, icon size and line weight */
+  --sq-tf-button-size: 30px;
+  --sq-tf-button-icon-size: 14px;
+  --sq-tf-button-icon-weight: 2px;
+
+  /* The plus button: circle fill and border */
   --sq-tf-button-bg: hsla(var(--white-hsl, 0, 0%, 100%), 1);
+  --sq-tf-button-border-width: 0px;
+  --sq-tf-button-border-color: currentColor;
+
+  /* The plus button: colours and place */
   --sq-tf-button-color: hsla(var(--black-hsl, 0, 0%, 7%), 1);
   --sq-tf-button-active-color: var(--sq-tf-fill);
-  --sq-tf-button-offset: 12px;
+  --sq-tf-button-offset: 10px;
   --sq-tf-button-turn: 135deg;
+
+  /* Link icons (email, social, website). Colours follow the site's
+     Social Links colours in Site Styles, like a native Social Links block. */
+  --sq-tf-icon-size: 20px;
+  --sq-tf-icon-weight: 1.6px;
+  --sq-tf-icon-gap: 14px;
+  --sq-tf-icon-color: var(--social-links-block-main-icon-color, currentColor);
+  --sq-tf-icon-hover-color: var(--sq-tf-fill);
+  --sq-tf-icon-open-color: var(--sq-tf-fill-color);
+  --sq-tf-icon-open-hover-color: var(--sq-tf-fill-color);
+
+  /* Link icons: optional circle behind each icon (off by default) */
+  --sq-tf-icon-padding: 0px;
+  --sq-tf-icon-bg: transparent;
+  --sq-tf-icon-border-width: 0px;
+  --sq-tf-icon-border-color: currentColor;
+  --sq-tf-icon-radius: 50%;
+  --sq-tf-links-space: 14px;
 }
 
 /* ------------------------------------------------------------
@@ -84,8 +110,18 @@
   pointer-events: none;
 }
 
+/* With icons, the bio fills the space above them. */
+.sq-tf .sq-tf-card--has-links .sq-tf__back {
+  align-self: start;
+  height: var(--sq-tf-links-top, auto);
+  padding-bottom: var(--sq-tf-links-space);
+}
+
+/* The fill covers the whole card, icons included. */
 .sq-tf .sq-tf__fill {
   position: absolute;
+  z-index: 1;
+  pointer-events: none;
   top: 0;
   right: 0;
   bottom: 0;
@@ -154,15 +190,18 @@
   padding: 0;
   color: var(--sq-tf-button-color);
   background-color: var(--sq-tf-button-bg);
-  border: 0;
   border-radius: 50%;
   cursor: pointer;
+  box-sizing: border-box;
+  border: var(--sq-tf-button-border-width) solid var(--sq-tf-button-border-color);
   transition: color 0.25s ease;
 }
 
 .sq-tf .sq-tf__toggle svg {
-  width: 45%;
-  height: 45%;
+  width: var(--sq-tf-button-icon-size);
+  height: var(--sq-tf-button-icon-size);
+  stroke-width: var(--sq-tf-button-icon-weight);
+  overflow: visible;
   transition: transform var(--sq-tf-duration) var(--sq-tf-ease);
 }
 
@@ -191,7 +230,68 @@
 }
 
 /* ------------------------------------------------------------
-   5. Reduced motion: a short fade, nothing moves or turns
+   5. Link icons
+   They sit under the role and stay visible, on top of the fill,
+   in both states. They follow the text's alignment.
+   ------------------------------------------------------------ */
+
+.sq-tf .sq-tf__links {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sq-tf-icon-gap);
+  margin-top: calc(var(--sq-tf-links-space) + var(--sq-tf-links-extra, 0px));
+}
+
+/* Match the text's alignment (left, centre or right in the section settings). */
+.sq-tf .list-item-content__description .sq-tf__links {
+  justify-content: var(--sq-tf-links-justify, flex-start);
+}
+
+.sq-tf .sq-tf__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: content-box;
+  padding: var(--sq-tf-icon-padding);
+  color: var(--sq-tf-icon-color);
+  background-color: var(--sq-tf-icon-bg);
+  border: var(--sq-tf-icon-border-width) solid var(--sq-tf-icon-border-color);
+  border-radius: var(--sq-tf-icon-radius);
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.sq-tf .sq-tf__link svg {
+  display: block;
+  width: var(--sq-tf-icon-size);
+  height: var(--sq-tf-icon-size);
+  stroke-width: var(--sq-tf-icon-weight);
+  overflow: visible;
+}
+
+.sq-tf .sq-tf__link:hover {
+  color: var(--sq-tf-icon-hover-color);
+}
+
+.sq-tf .sq-tf__link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* Open: the icons sit on the fill. */
+.sq-tf .sq-tf-card.is-open .sq-tf__link {
+  color: var(--sq-tf-icon-open-color);
+}
+
+.sq-tf .sq-tf-card.is-open .sq-tf__link:hover {
+  color: var(--sq-tf-icon-open-hover-color);
+}
+
+/* ------------------------------------------------------------
+   6. Reduced motion: a short fade, nothing moves or turns
    ------------------------------------------------------------ */
 
 @media (prefers-reduced-motion: reduce) {

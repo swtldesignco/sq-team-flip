@@ -9,6 +9,9 @@
  *   description  first line is the role, the rest is the bio
  *   button       optional (LinkedIn or email). Shown under the bio.
  *
+ * A link that sits on a line of its own in the description (email, social,
+ * website) becomes an icon under the role, visible in both states.
+ *
  * The plus button on the photo opens a card: a colour fill rises from the
  * bottom and the bio fades in. The same button, now a close mark, a click
  * outside the card, or Escape closes it.
@@ -38,6 +41,135 @@
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" ' +
     'stroke-linecap="round" aria-hidden="true" focusable="false">' +
     '<path d="M12 5v14M5 12h14"/></svg>';
+
+  /* ------------------------------------------------------------
+     Link icons. 24 x 24, outline, drawn in currentColor.
+     ------------------------------------------------------------ */
+
+  var ICONS = {
+    email: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/>',
+    phone: '<path d="M5 4h3.5l1.8 4.6-2.3 1.4a11 11 0 0 0 6 6l1.4-2.3L20 15.5V19a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
+    web: '<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>',
+    linkedin: '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V17M8 7.5v.01M12 17v-6.5M12 13.5a3 3 0 0 1 6 0V17"/>',
+    instagram: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.3 6.7v.01"/>',
+    facebook: '<path d="M14.5 21v-7h2.6l.4-3.3h-3V8.8c0-.9.3-1.6 1.6-1.6h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.5H9V14h2.5v7"/>',
+    x: '<path d="M4 4h4.5L20 20h-4.5zM19.5 4l-6.4 7.3M4.5 20l6.4-7.3"/>',
+    youtube: '<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.3v5.4l4.6-2.7z"/>',
+    tiktok: '<path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3c.4 2.6 2.4 4.6 5 4.8"/>',
+    pinterest: '<circle cx="12" cy="12" r="9"/><path d="M10.6 8.6c2.9-1.1 5.6.6 5.1 3.2-.4 2.1-2.5 3.3-4.3 2.4M11.6 10.8L9.8 20"/>',
+    vimeo: '<path d="M3 8.6l1 1.3c1-.8 2-1.3 2.4-.3.8 2.2 1.6 7.4 3.5 7.4 2.1 0 6.5-5.4 7.7-8.4 1-2.5-.3-4.1-3-3.2"/>'
+  };
+
+  // Host name endings for each service. Anything else on the web is a globe.
+  var SERVICES = [
+    ['linkedin', ['linkedin.com', 'lnkd.in']],
+    ['instagram', ['instagram.com']],
+    ['facebook', ['facebook.com', 'fb.com', 'fb.me']],
+    ['x', ['x.com', 'twitter.com']],
+    ['youtube', ['youtube.com', 'youtu.be']],
+    ['tiktok', ['tiktok.com']],
+    ['pinterest', ['pinterest.com', 'pin.it']],
+    ['vimeo', ['vimeo.com']]
+  ];
+
+  var NAMES = {
+    email: 'Email', phone: 'Phone', web: 'Website', linkedin: 'LinkedIn', instagram: 'Instagram',
+    facebook: 'Facebook', x: 'X', youtube: 'YouTube', tiktok: 'TikTok', pinterest: 'Pinterest', vimeo: 'Vimeo'
+  };
+
+  function linkType(href) {
+    if (/^mailto:/i.test(href)) { return 'email'; }
+    if (/^tel:/i.test(href)) { return 'phone'; }
+    var host = '';
+    try { host = new URL(href, document.baseURI).hostname.toLowerCase(); } catch (e) { return 'web'; }
+    for (var i = 0; i < SERVICES.length; i++) {
+      for (var j = 0; j < SERVICES[i][1].length; j++) {
+        var end = SERVICES[i][1][j];
+        if (host === end || host.slice(-(end.length + 1)) === '.' + end) { return SERVICES[i][0]; }
+      }
+    }
+    return 'web';
+  }
+
+  // What sits at one edge of a node: a line break, real content, or nothing.
+  function edge(node, fromEnd) {
+    if (node.nodeType === 3) { return node.nodeValue.replace(/\s| /g, '') ? 'content' : 'empty'; }
+    if (node.nodeType !== 1) { return 'empty'; }
+    if (node.tagName === 'BR') { return 'br'; }
+    if (node.tagName === 'IMG') { return 'content'; }
+    var child = fromEnd ? node.lastChild : node.firstChild;
+    while (child) {
+      var found = edge(child, fromEnd);
+      if (found !== 'empty') { return found; }
+      child = fromEnd ? child.previousSibling : child.nextSibling;
+    }
+    return 'empty';
+  }
+
+  var BLOCKS = /^(P|DIV|LI|UL|OL|H[1-6]|BLOCKQUOTE)$/;
+
+  // True when nothing but a line break (or the edge of the paragraph) sits beside "node".
+  function breakBeside(node, before, root) {
+    while (node && node !== root) {
+      var sibling = before ? node.previousSibling : node.nextSibling;
+      while (sibling) {
+        var found = edge(sibling, before);
+        if (found === 'br') { return true; }
+        if (found === 'content') { return false; }
+        sibling = before ? sibling.previousSibling : sibling.nextSibling;
+      }
+      node = node.parentNode;
+      if (node && BLOCKS.test(node.tagName)) { return true; }
+    }
+    return true;
+  }
+
+  // Take the links that sit on a line of their own out of the bio.
+  function takeLinks(bio) {
+    var found = [];
+    var anchors = bio.querySelectorAll('a[href]');
+    for (var i = 0; i < anchors.length; i++) {
+      var a = anchors[i];
+      if (!breakBeside(a, true, bio) || !breakBeside(a, false, bio)) { continue; } // inside a sentence: stays
+      found.push({ href: a.getAttribute('href'), text: a.textContent.replace(/\s+/g, ' ').trim(), target: a.getAttribute('target') });
+      // Remove the link with any wrapper that only holds it, and the line break after it.
+      var node = a;
+      while (node.parentNode && node.parentNode !== bio && !BLOCKS.test(node.parentNode.tagName) &&
+        node.parentNode.textContent.trim() === a.textContent.trim()) {
+        node = node.parentNode;
+      }
+      var next = node.nextSibling;
+      while (next && next.nodeType === 3 && !next.nodeValue.trim()) { next = next.nextSibling; }
+      if (next && next.nodeType === 1 && next.tagName === 'BR') { next.parentNode.removeChild(next); }
+      node.parentNode.removeChild(node);
+    }
+    // Tidy what is left: no empty paragraphs, no stray line breaks at the ends.
+    var blocks = Array.prototype.slice.call(bio.children);
+    for (var b = 0; b < blocks.length; b++) {
+      trimStart(blocks[b]);
+      trimEnd(blocks[b]);
+      if (isBlank(blocks[b])) { bio.removeChild(blocks[b]); }
+    }
+    return found;
+  }
+
+  function buildLinks(links) {
+    var row = document.createElement('div');
+    row.className = 'sq-tf__links';
+    for (var i = 0; i < links.length; i++) {
+      var type = linkType(links[i].href);
+      var a = document.createElement('a');
+      a.className = 'sq-tf__link sq-tf__link--' + type;
+      a.href = links[i].href;
+      if (links[i].target) { a.target = links[i].target; }
+      if (a.target === '_blank') { a.rel = 'noopener'; }
+      a.setAttribute('aria-label', links[i].text || NAMES[type]);
+      a.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" ' +
+        'stroke-linejoin="round" aria-hidden="true" focusable="false">' + ICONS[type] + '</svg>';
+      row.appendChild(a);
+    }
+    return row;
+  }
 
   /* ------------------------------------------------------------
      Split the description: first line is the role, the rest is the bio
@@ -161,9 +293,15 @@
     bio.className = 'sq-tf__bio list-item-content__description';
     var parts = description ? splitDescription(description) : { role: null, bio: [] };
     for (var i = 0; i < parts.bio.length; i++) { bio.appendChild(parts.bio[i]); }
+    var links = takeLinks(bio);
+    var row = links.length ? buildLinks(links) : null;
     if (description) {
       description.textContent = '';
       if (parts.role) { description.appendChild(parts.role); }
+      // The icons sit under the role, so they follow the text's alignment and width.
+      if (row) { description.appendChild(row); }
+    } else if (row) {
+      content.appendChild(row);
     }
 
     var hasBio = bio.children.length > 0;
@@ -173,7 +311,6 @@
       var button = item.querySelector('.list-item-content__button-wrapper') ||
         item.querySelector('.list-item-content__button-container');
       if (button) { panel.appendChild(button); }
-      back.appendChild(fill);
       back.appendChild(panel);
     }
 
@@ -182,6 +319,14 @@
     inner.appendChild(front);
     item.appendChild(inner);
     item.classList.add('sq-tf-card');
+    if (row) {
+      item.classList.add('sq-tf-card--has-links');
+      // The icons follow the text's alignment from the section settings.
+      var align = window.getComputedStyle(row.parentNode).textAlign;
+      var justify = (align === 'center') ? 'center' :
+        (align === 'right' || align === 'end') ? 'flex-end' : 'flex-start';
+      item.style.setProperty('--sq-tf-links-justify', justify);
+    }
     if (!hasBio) { return; } // nothing to open
     item.classList.add('sq-tf-card--has-bio');
 
@@ -193,6 +338,7 @@
     toggle.type = 'button';
     toggle.className = 'sq-tf__toggle';
     toggle.innerHTML = PLUS_ICON;
+    inner.appendChild(fill);
     inner.appendChild(toggle);
     inner.appendChild(back);
 
@@ -216,14 +362,30 @@
     });
 
     // Keep the button on the corner of the photo, whatever the photo's width.
+    // With icons, the bio fills the space above them; a long bio moves the
+    // icons down (in both states, so they never jump).
     var media = front.querySelector('.list-item-media-inner') || front.querySelector('.list-item-media');
+    var extra = 0;
     function place() {
-      if (!media) { return; }
       var card = inner.getBoundingClientRect();
-      var photo = media.getBoundingClientRect();
-      if (!photo.width) { return; }
-      item.style.setProperty('--sq-tf-media-top', Math.max(0, Math.round(photo.top - card.top)) + 'px');
-      item.style.setProperty('--sq-tf-media-right', Math.max(0, Math.round(card.right - photo.right)) + 'px');
+      if (media) {
+        var photo = media.getBoundingClientRect();
+        if (photo.width) {
+          item.style.setProperty('--sq-tf-media-top', Math.max(0, Math.round(photo.top - card.top)) + 'px');
+          item.style.setProperty('--sq-tf-media-right', Math.max(0, Math.round(card.right - photo.right)) + 'px');
+        }
+      }
+      if (row) {
+        var rowTop = row.getBoundingClientRect().top - card.top - extra;
+        var style = window.getComputedStyle(back);
+        var need = panel.offsetHeight + parseFloat(style.paddingTop) + parseFloat(style.paddingBottom);
+        var next = Math.max(0, Math.ceil(need - rowTop));
+        if (next !== extra) {
+          extra = next;
+          item.style.setProperty('--sq-tf-links-extra', extra + 'px');
+        }
+        item.style.setProperty('--sq-tf-links-top', Math.round(rowTop + extra) + 'px');
+      }
     }
 
     setOpen(false);
