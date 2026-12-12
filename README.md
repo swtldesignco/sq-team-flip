@@ -21,9 +21,10 @@ SWTL Design.
   drops back down and the mark turns back into a plus. Opening one card closes any other.
 - Hovering anywhere on a card colours the plus in the fill colour. Hover never opens a
   card.
-- Email, social and website links become icons under the role. They stay visible in both
-  states, in the same place, and follow the text's alignment. Their colours come from the
-  site's Social Links colours in Site Styles.
+- Email, social and website links become icons under the role, using Squarespace's own
+  social icon set (the same icons as a native Social Links block). They stay visible in
+  both states, in the same place, and follow the text's alignment. Closed, they are the
+  fill colour; on hover the colours invert.
 - The card is as tall as the longer of its two states, so a long bio never gets cut off.
 - Fonts, sizes and colours come from Site Styles and the section's own settings.
 - With reduced motion on, the fill and bio fade in. Nothing moves or turns.
@@ -84,10 +85,10 @@ becomes an icon:
 
 | Link | Icon |
 | --- | --- |
-| `mailto:` | Envelope |
-| `tel:` | Phone |
-| LinkedIn, Instagram, Facebook, X (Twitter), YouTube, TikTok, Pinterest, Vimeo | That service's mark |
-| Any other web address | Globe |
+| `mailto:` | Squarespace email icon |
+| LinkedIn, Instagram, Facebook, YouTube, Pinterest, Vimeo, Behance, Dribbble, GitHub, Spotify, SoundCloud, Medium, Tumblr, Flickr, Houzz, Yelp, Tripadvisor, Reddit, Twitch, VSCO, Snapchat | That service's Squarespace icon |
+| X (Twitter), TikTok, `tel:` | A simple outline drawn by the plugin (not in Squarespace's set) |
+| Any other web address | Squarespace link icon (the same one a native block uses for a website) |
 
 The linked word becomes the icon's label for screen readers. A link inside a sentence
 stays in the bio as a normal text link. A person with only
@@ -164,24 +165,27 @@ Link icons:
 | Variable | Default | What it does |
 | --- | --- | --- |
 | `--sq-tf-icon-size` | `20px` | Size of each icon. |
-| `--sq-tf-icon-weight` | `1.6px` | Line weight of the icons. |
-| `--sq-tf-icon-gap` | `14px` | Space between icons. |
-| `--sq-tf-links-space` | `14px` | Space above the icons. |
-| `--sq-tf-icon-color` | Site Styles Social Links icon colour | Icon colour, card closed. |
-| `--sq-tf-icon-hover-color` | `var(--sq-tf-fill)` | Icon colour on hover, card closed. |
+| `--sq-tf-icon-padding` | `6px` | Space around each icon, inside its hover circle. |
+| `--sq-tf-icon-gap` | `4px` | Space between icons (added to the padding). |
+| `--sq-tf-icon-radius` | `50%` | Shape of the hover background: `50%` circle, `4px` rounded, `0` square. |
+| `--sq-tf-links-space` | `12px` | Space above the icons. |
+| `--sq-tf-links-bottom` | `18px` | Space below the icons, so they never sit on the card's bottom edge. |
+| `--sq-tf-icon-color` | `var(--sq-tf-fill)` | Icon colour, card closed. |
+| `--sq-tf-icon-bg` | `transparent` | Background, card closed. |
+| `--sq-tf-icon-hover-color` | `var(--sq-tf-fill-color)` | Icon colour on hover, card closed. |
+| `--sq-tf-icon-hover-bg` | `var(--sq-tf-fill)` | Background on hover, card closed. |
 | `--sq-tf-icon-open-color` | `var(--sq-tf-fill-color)` | Icon colour on the fill. |
-| `--sq-tf-icon-open-hover-color` | `var(--sq-tf-fill-color)` | Icon colour on hover, on the fill. |
-| `--sq-tf-icon-padding` | `0px` | Space inside a circle behind each icon. Set above 0 to show the circle. |
-| `--sq-tf-icon-bg` | `transparent` | Circle fill. |
-| `--sq-tf-icon-border-width` | `0px` | Circle border. |
-| `--sq-tf-icon-border-color` | `currentColor` | Circle border colour. |
-| `--sq-tf-icon-radius` | `50%` | `50%` circle, `4px` rounded, `0` square. |
+| `--sq-tf-icon-open-bg` | `transparent` | Background on the fill. |
+| `--sq-tf-icon-open-hover-color` | `var(--sq-tf-fill)` | Icon colour on hover, on the fill. |
+| `--sq-tf-icon-open-hover-bg` | `var(--sq-tf-fill-color)` | Background on hover, on the fill. |
+| `--sq-tf-icon-border-width` | `0px` | Border around each icon. |
+| `--sq-tf-icon-border-color` | `currentColor` | Border colour. |
+| `--sq-tf-icon-weight` | `1.6px` | Line weight of the few outline icons (X, TikTok, phone). |
 
-The icon colour reads `--social-links-block-main-icon-color`, the variable Squarespace
-sets from **Site Styles → Colors** for Social Links blocks in each section theme. A native
-Social Links block's style, size and shape are set per block, not site-wide, so the
-circle and size variables above stand in for them. The snippet has examples that use
-Squarespace's own Social Links background and border colours.
+The icons load from Squarespace's icon file
+(`assets.squarespace.com/universal/svg/social-accounts.svg`), the same file a native
+Social Links block uses. If it cannot load, email and web links fall back to simple
+outlines.
 
 The fill uses the site's accent colour with white text. If the accent is a light colour,
 set `--sq-tf-fill-color` to the site's black, or pick another palette colour for the fill.
@@ -292,9 +296,11 @@ No sites yet.
   page through Page Header Code Injection and worked. The current fill version was
   checked against the same page (4 people, desktop, tablet, mobile) by loading the files
   into the live page from a test browser.
-- **Brand icons are simple outlines drawn for this plugin**, not the official marks or
-  Squarespace's own icon set. Swap them in `ICONS` in the script if a client needs the
-  official ones.
+- **Icons come from Squarespace's icon file.** If Squarespace moves or renames it, the
+  icons fall back to outlines. X and TikTok are not in that file, so they are simple
+  outlines drawn for the plugin.
+- **Icons do not show in the editor.** The script builds them, and scripts do not run in
+  the editor. There the links show as normal text links in the description.
 - **The name.** The card no longer flips. The repo and class names keep `sq-team-flip`
   and `sq-tf` for now.
 - **`inert`.** Browsers from before 2023 ignore it. There the closed bio's links can

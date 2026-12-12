@@ -41,23 +41,31 @@
   --sq-tf-button-offset: 10px;
   --sq-tf-button-turn: 135deg;
 
-  /* Link icons (email, social, website). Colours follow the site's
-     Social Links colours in Site Styles, like a native Social Links block. */
+  /* Link icons (email, social, website): size and spacing.
+     The icons are Squarespace's own social icon set. */
   --sq-tf-icon-size: 20px;
-  --sq-tf-icon-weight: 1.6px;
-  --sq-tf-icon-gap: 14px;
-  --sq-tf-icon-color: var(--social-links-block-main-icon-color, currentColor);
-  --sq-tf-icon-hover-color: var(--sq-tf-fill);
-  --sq-tf-icon-open-color: var(--sq-tf-fill-color);
-  --sq-tf-icon-open-hover-color: var(--sq-tf-fill-color);
+  --sq-tf-icon-padding: 6px;
+  --sq-tf-icon-gap: 4px;
+  --sq-tf-icon-radius: 50%;
+  --sq-tf-links-space: 12px;
+  --sq-tf-links-bottom: 18px;
 
-  /* Link icons: optional circle behind each icon (off by default) */
-  --sq-tf-icon-padding: 0px;
+  /* Link icons, card closed: the fill colour. Hover inverts it. */
+  --sq-tf-icon-color: var(--sq-tf-fill);
   --sq-tf-icon-bg: transparent;
+  --sq-tf-icon-hover-color: var(--sq-tf-fill-color);
+  --sq-tf-icon-hover-bg: var(--sq-tf-fill);
+
+  /* Link icons, card open (on the fill). Hover inverts it. */
+  --sq-tf-icon-open-color: var(--sq-tf-fill-color);
+  --sq-tf-icon-open-bg: transparent;
+  --sq-tf-icon-open-hover-color: var(--sq-tf-fill);
+  --sq-tf-icon-open-hover-bg: var(--sq-tf-fill-color);
+
+  /* Link icons: optional border around each icon */
   --sq-tf-icon-border-width: 0px;
   --sq-tf-icon-border-color: currentColor;
-  --sq-tf-icon-radius: 50%;
-  --sq-tf-links-space: 14px;
+  --sq-tf-icon-weight: 1.6px;
 }
 
 /* ------------------------------------------------------------
@@ -233,6 +241,8 @@
    5. Link icons
    They sit under the role and stay visible, on top of the fill,
    in both states. They follow the text's alignment.
+   The selectors are long on purpose: they must outrank Squarespace's
+   own link colour for list descriptions.
    ------------------------------------------------------------ */
 
 .sq-tf .sq-tf__links {
@@ -243,6 +253,8 @@
   align-items: center;
   gap: var(--sq-tf-icon-gap);
   margin-top: calc(var(--sq-tf-links-space) + var(--sq-tf-links-extra, 0px));
+  /* Room under the icons, so they never sit on the card's bottom edge. */
+  margin-bottom: var(--sq-tf-links-bottom);
 }
 
 /* Match the text's alignment (left, centre or right in the section settings). */
@@ -250,7 +262,7 @@
   justify-content: var(--sq-tf-links-justify, flex-start);
 }
 
-.sq-tf .sq-tf__link {
+.sq-tf.sq-tf .sq-tf-card .sq-tf__links .sq-tf__link {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -261,33 +273,44 @@
   border: var(--sq-tf-icon-border-width) solid var(--sq-tf-icon-border-color);
   border-radius: var(--sq-tf-icon-radius);
   text-decoration: none;
-  transition: color 0.25s ease;
+  transition: color 0.25s ease, background-color 0.25s ease;
 }
 
-.sq-tf .sq-tf__link svg {
+.sq-tf.sq-tf .sq-tf-card .sq-tf__links .sq-tf__link svg {
   display: block;
   width: var(--sq-tf-icon-size);
   height: var(--sq-tf-icon-size);
+  fill: currentColor;
+}
+
+/* The few outline icons drawn by the plugin (phone, X, TikTok) */
+.sq-tf.sq-tf .sq-tf-card .sq-tf__links .sq-tf__link .sq-tf__glyph--outline {
+  fill: none;
   stroke-width: var(--sq-tf-icon-weight);
-  overflow: visible;
+  transform: scale(0.8);
 }
 
-.sq-tf .sq-tf__link:hover {
+.sq-tf.sq-tf .sq-tf-card .sq-tf__links .sq-tf__link:hover,
+.sq-tf.sq-tf .sq-tf-card .sq-tf__links .sq-tf__link:focus-visible {
   color: var(--sq-tf-icon-hover-color);
+  background-color: var(--sq-tf-icon-hover-bg);
 }
 
-.sq-tf .sq-tf__link:focus-visible {
+.sq-tf.sq-tf .sq-tf-card .sq-tf__links .sq-tf__link:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 3px;
 }
 
 /* Open: the icons sit on the fill. */
-.sq-tf .sq-tf-card.is-open .sq-tf__link {
+.sq-tf .sq-tf-card.is-open .sq-tf__links .sq-tf__link {
   color: var(--sq-tf-icon-open-color);
+  background-color: var(--sq-tf-icon-open-bg);
 }
 
-.sq-tf .sq-tf-card.is-open .sq-tf__link:hover {
+.sq-tf .sq-tf-card.is-open .sq-tf__links .sq-tf__link:hover,
+.sq-tf .sq-tf-card.is-open .sq-tf__links .sq-tf__link:focus-visible {
   color: var(--sq-tf-icon-open-hover-color);
+  background-color: var(--sq-tf-icon-open-hover-bg);
 }
 
 /* ------------------------------------------------------------

@@ -10,7 +10,8 @@
  *   button       optional (LinkedIn or email). Shown under the bio.
  *
  * A link that sits on a line of its own in the description (email, social,
- * website) becomes an icon under the role, visible in both states.
+ * website) becomes an icon under the role, visible in both states. The icons
+ * are Squarespace's own social icon set.
  *
  * The plus button on the photo opens a card: a colour fill rises from the
  * bottom and the bio fades in. The same button, now a close mark, a click
@@ -43,24 +44,51 @@
     '<path d="M12 5v14M5 12h14"/></svg>';
 
   /* ------------------------------------------------------------
-     Link icons. 24 x 24, outline, drawn in currentColor.
+     Link icons
+     The icons come from Squarespace's own social icon set, the same file
+     a native Social Links block uses. A link type that set has no icon
+     for gets a simple outline drawn here (24 x 24, currentColor).
      ------------------------------------------------------------ */
 
-  var ICONS = {
-    email: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/>',
-    phone: '<path d="M5 4h3.5l1.8 4.6-2.3 1.4a11 11 0 0 0 6 6l1.4-2.3L20 15.5V19a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
-    web: '<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>',
-    linkedin: '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V17M8 7.5v.01M12 17v-6.5M12 13.5a3 3 0 0 1 6 0V17"/>',
-    instagram: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.3 6.7v.01"/>',
-    facebook: '<path d="M14.5 21v-7h2.6l.4-3.3h-3V8.8c0-.9.3-1.6 1.6-1.6h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.5H9V14h2.5v7"/>',
-    x: '<path d="M4 4h4.5L20 20h-4.5zM19.5 4l-6.4 7.3M4.5 20l6.4-7.3"/>',
-    youtube: '<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.3v5.4l4.6-2.7z"/>',
-    tiktok: '<path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3c.4 2.6 2.4 4.6 5 4.8"/>',
-    pinterest: '<circle cx="12" cy="12" r="9"/><path d="M10.6 8.6c2.9-1.1 5.6.6 5.1 3.2-.4 2.1-2.5 3.3-4.3 2.4M11.6 10.8L9.8 20"/>',
-    vimeo: '<path d="M3 8.6l1 1.3c1-.8 2-1.3 2.4-.3.8 2.2 1.6 7.4 3.5 7.4 2.1 0 6.5-5.4 7.7-8.4 1-2.5-.3-4.1-3-3.2"/>'
+  var SPRITE_URL = 'https://assets.squarespace.com/universal/svg/social-accounts.svg';
+
+  // Link type -> symbol in Squarespace's icon set.
+  var SPRITE_IDS = {
+    email: 'email-icon',
+    web: 'url-icon',
+    linkedin: 'linkedin-unauth-icon',
+    instagram: 'instagram-unauth-icon',
+    facebook: 'facebook-unauth-icon',
+    youtube: 'youtube-unauth-icon',
+    pinterest: 'pinterest-unauth-icon',
+    vimeo: 'vimeo-unauth-icon',
+    behance: 'behance-icon',
+    dribbble: 'dribbble-icon',
+    github: 'github-unauth-icon',
+    spotify: 'spotify-unauth-icon',
+    soundcloud: 'soundcloud-unauth-icon',
+    medium: 'medium-icon',
+    tumblr: 'tumblr-unauth-icon',
+    flickr: 'flickr-unauth-icon',
+    houzz: 'houzz-icon',
+    yelp: 'yelp-icon',
+    tripadvisor: 'tripadvisor-icon',
+    reddit: 'reddit-icon',
+    twitch: 'twitch-icon',
+    vsco: 'vsco-icon',
+    snapchat: 'snapchat-icon'
   };
 
-  // Host name endings for each service. Anything else on the web is a globe.
+  // Outlines for types the Squarespace set does not have (or only has an old version of).
+  var OUTLINES = {
+    phone: '<path d="M5 4h3.5l1.8 4.6-2.3 1.4a11 11 0 0 0 6 6l1.4-2.3L20 15.5V19a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
+    x: '<path d="M4 4h4.5L20 20h-4.5zM19.5 4l-6.4 7.3M4.5 20l6.4-7.3"/>',
+    tiktok: '<path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3c.4 2.6 2.4 4.6 5 4.8"/>',
+    web: '<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>',
+    email: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/>'
+  };
+
+  // Host name endings for each service. Anything else on the web is "web".
   var SERVICES = [
     ['linkedin', ['linkedin.com', 'lnkd.in']],
     ['instagram', ['instagram.com']],
@@ -69,7 +97,22 @@
     ['youtube', ['youtube.com', 'youtu.be']],
     ['tiktok', ['tiktok.com']],
     ['pinterest', ['pinterest.com', 'pin.it']],
-    ['vimeo', ['vimeo.com']]
+    ['vimeo', ['vimeo.com']],
+    ['behance', ['behance.net']],
+    ['dribbble', ['dribbble.com']],
+    ['github', ['github.com']],
+    ['spotify', ['spotify.com']],
+    ['soundcloud', ['soundcloud.com']],
+    ['medium', ['medium.com']],
+    ['tumblr', ['tumblr.com']],
+    ['flickr', ['flickr.com']],
+    ['houzz', ['houzz.com']],
+    ['yelp', ['yelp.com']],
+    ['tripadvisor', ['tripadvisor.com']],
+    ['reddit', ['reddit.com']],
+    ['twitch', ['twitch.tv']],
+    ['vsco', ['vsco.co']],
+    ['snapchat', ['snapchat.com']]
   ];
 
   var NAMES = {
@@ -89,6 +132,51 @@
       }
     }
     return 'web';
+  }
+
+  function outlineSvg(type) {
+    return '<svg class="sq-tf__glyph sq-tf__glyph--outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
+      'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + OUTLINES[type] + '</svg>';
+  }
+
+  // The Squarespace symbols are 64 x 64 with the mark in the middle half,
+  // so the view is cropped to that half, as a native "regular" icon is.
+  function spriteSvg(id) {
+    return '<svg class="sq-tf__glyph" viewBox="16 16 32 32" aria-hidden="true" focusable="false">' +
+      '<use href="#sq-tf-' + id + '" width="64" height="64"></use></svg>';
+  }
+
+  // Load Squarespace's icon set once and copy the symbols in use into the page.
+  var sprite = null;
+  function loadSprite(ids) {
+    if (!sprite) {
+      sprite = window.fetch ? window.fetch(SPRITE_URL).then(function (response) {
+        if (!response.ok) { throw new Error('icon set ' + response.status); }
+        return response.text();
+      }).then(function (text) {
+        return new DOMParser().parseFromString(text, 'image/svg+xml');
+      }) : Promise.reject(new Error('no fetch'));
+    }
+    return sprite.then(function (doc) {
+      var holder = document.getElementById('sq-tf-icons');
+      if (!holder) {
+        holder = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        holder.id = 'sq-tf-icons';
+        holder.setAttribute('aria-hidden', 'true');
+        holder.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden';
+        document.body.appendChild(holder);
+      }
+      var missing = [];
+      for (var i = 0; i < ids.length; i++) {
+        if (document.getElementById('sq-tf-' + ids[i])) { continue; }
+        var symbol = doc.getElementById(ids[i]);
+        if (!symbol) { missing.push(ids[i]); continue; }
+        var copy = document.importNode(symbol, true);
+        copy.id = 'sq-tf-' + ids[i];
+        holder.appendChild(copy);
+      }
+      return missing;
+    });
   }
 
   // What sits at one edge of a node: a line break, real content, or nothing.
@@ -156,6 +244,7 @@
   function buildLinks(links) {
     var row = document.createElement('div');
     row.className = 'sq-tf__links';
+    var wanted = [];
     for (var i = 0; i < links.length; i++) {
       var type = linkType(links[i].href);
       var a = document.createElement('a');
@@ -163,12 +252,35 @@
       a.href = links[i].href;
       if (links[i].target) { a.target = links[i].target; }
       if (a.target === '_blank') { a.rel = 'noopener'; }
-      a.setAttribute('aria-label', links[i].text || NAMES[type]);
-      a.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" ' +
-        'stroke-linejoin="round" aria-hidden="true" focusable="false">' + ICONS[type] + '</svg>';
+      a.setAttribute('aria-label', links[i].text || NAMES[type] || type);
+      if (SPRITE_IDS[type]) {
+        a.innerHTML = spriteSvg(SPRITE_IDS[type]);
+        a.setAttribute('data-sq-tf-icon', SPRITE_IDS[type]);
+        wanted.push(SPRITE_IDS[type]);
+      } else {
+        a.innerHTML = outlineSvg(type);
+      }
       row.appendChild(a);
     }
+    if (wanted.length) {
+      // If the icon set cannot load, fall back to the outlines for email and web,
+      // and the plain service name for the rest.
+      loadSprite(wanted).then(function (missing) {
+        swapMissing(row, missing);
+      }, function () {
+        swapMissing(row, wanted);
+      });
+    }
     return row;
+  }
+
+  function swapMissing(row, missing) {
+    var icons = row.querySelectorAll('[data-sq-tf-icon]');
+    for (var i = 0; i < icons.length; i++) {
+      if (missing.indexOf(icons[i].getAttribute('data-sq-tf-icon')) === -1) { continue; }
+      var type = icons[i].className.replace(/.*sq-tf__link--/, '');
+      icons[i].innerHTML = OUTLINES[type] ? outlineSvg(type) : outlineSvg('web');
+    }
   }
 
   /* ------------------------------------------------------------

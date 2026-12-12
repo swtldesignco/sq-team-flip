@@ -38,19 +38,17 @@
   --sq-tf-button-color: ~"hsla(var(--black-hsl), 1)";
   --sq-tf-button-offset: 10px;
 
-  /* Link icons: size, line weight, spacing */
+  /* Link icons: size and spacing */
   --sq-tf-icon-size: 20px;
-  --sq-tf-icon-weight: 1.6px;
-  --sq-tf-icon-gap: 14px;
-  --sq-tf-links-space: 14px;
+  --sq-tf-icon-padding: 6px;
+  --sq-tf-icon-gap: 4px;
+  --sq-tf-links-space: 12px;
+  --sq-tf-links-bottom: 18px;
 
-  /* Link icons: colours. The default follows Site Styles > Colors > Social Links. */
-  --sq-tf-icon-color: var(--social-links-block-main-icon-color);
-  --sq-tf-icon-hover-color: var(--sq-tf-fill);
-  --sq-tf-icon-open-color: var(--sq-tf-fill-color);
-
-  /* How far the plus turns to become the close mark */
-  --sq-tf-button-turn: 135deg;
+  /* Link icons: colours. Closed they use the fill colour; hover inverts. */
+  --sq-tf-icon-color: var(--sq-tf-fill);
+  --sq-tf-icon-hover-color: var(--sq-tf-fill-color);
+  --sq-tf-icon-hover-bg: var(--sq-tf-fill);
 }
 
 /* Example: dark fill with white text */
@@ -70,13 +68,13 @@
 }
 */
 
-/* Example: link icons in solid circles, using Squarespace's Social Links colours */
+/* Example: link icons always in a solid circle */
 /*
 .sq-tf {
   --sq-tf-icon-size: 16px;
   --sq-tf-icon-padding: 8px;
-  --sq-tf-icon-bg: var(--tweak-social-links-block-background-color);
-  --sq-tf-icon-color: var(--social-links-block-secondary-icon-color);
+  --sq-tf-icon-bg: var(--sq-tf-fill);
+  --sq-tf-icon-color: var(--sq-tf-fill-color);
 }
 */
 
@@ -86,6 +84,5 @@
   --sq-tf-icon-size: 16px;
   --sq-tf-icon-padding: 8px;
   --sq-tf-icon-border-width: 1px;
-  --sq-tf-icon-border-color: var(--tweak-social-links-block-stroke-color);
 }
 */
