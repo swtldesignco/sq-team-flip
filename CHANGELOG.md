@@ -10,6 +10,11 @@ First build. Awaiting demo approval. Not tagged.
   in. The plus turns into a close mark. Hover only colours the plus.
 - The close mark, a click outside the card, or Escape closes it. One card open at a time.
 - One button with `aria-expanded`. A closed bio is `inert`.
+- Email, social and website links on their own line in the bio become icons under the
+  role, visible in both states, aligned with the text, coloured from Site Styles' Social
+  Links colours.
+- Smaller plus button (30px) with CSS variables for circle size, icon size, line weight,
+  fill and border.
 - Reduced motion uses a short fade.
 - Card height follows the longer state. No fixed heights.
 - Demo on a mock of the native list section. Checked against the staging `team-test`

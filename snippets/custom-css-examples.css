@@ -24,11 +24,30 @@
   /* Corner rounding of the fill */
   --sq-tf-radius: 0px;
 
-  /* Plus button */
-  --sq-tf-button-size: 40px;
+  /* Plus button: circle size, icon size and line weight */
+  --sq-tf-button-size: 30px;
+  --sq-tf-button-icon-size: 14px;
+  --sq-tf-button-icon-weight: 2px;
+
+  /* Plus button: circle fill and border */
   --sq-tf-button-bg: ~"hsla(var(--white-hsl), 1)";
+  --sq-tf-button-border-width: 0px;
+  --sq-tf-button-border-color: currentColor;
+
+  /* Plus button: colour and distance from the photo's corner */
   --sq-tf-button-color: ~"hsla(var(--black-hsl), 1)";
-  --sq-tf-button-offset: 12px;
+  --sq-tf-button-offset: 10px;
+
+  /* Link icons: size, line weight, spacing */
+  --sq-tf-icon-size: 20px;
+  --sq-tf-icon-weight: 1.6px;
+  --sq-tf-icon-gap: 14px;
+  --sq-tf-links-space: 14px;
+
+  /* Link icons: colours. The default follows Site Styles > Colors > Social Links. */
+  --sq-tf-icon-color: var(--social-links-block-main-icon-color);
+  --sq-tf-icon-hover-color: var(--sq-tf-fill);
+  --sq-tf-icon-open-color: var(--sq-tf-fill-color);
 
   /* How far the plus turns to become the close mark */
   --sq-tf-button-turn: 135deg;
@@ -39,5 +58,34 @@
 .sq-tf {
   --sq-tf-fill: ~"hsla(var(--darkAccent-hsl), 1)";
   --sq-tf-fill-color: ~"hsla(var(--white-hsl), 1)";
+}
+*/
+
+/* Example: plus button as an outline circle with no fill */
+/*
+.sq-tf {
+  --sq-tf-button-bg: transparent;
+  --sq-tf-button-border-width: 1px;
+  --sq-tf-button-color: ~"hsla(var(--white-hsl), 1)";
+}
+*/
+
+/* Example: link icons in solid circles, using Squarespace's Social Links colours */
+/*
+.sq-tf {
+  --sq-tf-icon-size: 16px;
+  --sq-tf-icon-padding: 8px;
+  --sq-tf-icon-bg: var(--tweak-social-links-block-background-color);
+  --sq-tf-icon-color: var(--social-links-block-secondary-icon-color);
+}
+*/
+
+/* Example: link icons in outline circles */
+/*
+.sq-tf {
+  --sq-tf-icon-size: 16px;
+  --sq-tf-icon-padding: 8px;
+  --sq-tf-icon-border-width: 1px;
+  --sq-tf-icon-border-color: var(--tweak-social-links-block-stroke-color);
 }
 */
