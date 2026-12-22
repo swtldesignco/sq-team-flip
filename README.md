@@ -3,8 +3,7 @@
 Team cards that open to show a bio, built on a **native Squarespace 7.1 list section**.
 Photos, names, roles and bios stay in the section editor.
 Repo: <https://github.com/swtldesignco/sq-team-flip> · Version **1.0.1** · Status:
-**1.0.1 not yet released (1.0.0 released Dec 12, 2026). Running on the Marginalia staging
-site.**
+**released (1.0.1, Dec 22, 2026). Running on the Marginalia staging site.**
 
 SWTL Design.
 

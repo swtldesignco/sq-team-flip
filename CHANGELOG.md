@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.1 (unreleased)
+## 1.0.1 (2026-12-22)
 
 - The plus button and link icons no longer land too low until a resize when Squarespace's
   site animation slides the photo in. Placement measures `.list-item-media`, falls back to
