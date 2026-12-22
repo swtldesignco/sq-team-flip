@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.1 (unreleased)
+
+- The plus button and link icons no longer land too low until a resize when Squarespace's
+  site animation slides the photo in. Placement measures `.list-item-media`, falls back to
+  `.list-item-media-inner`, and runs again when the inner element's transition ends.
+- A long bio no longer leaves a gap in the closed card. Icons stay under the role, and the
+  card grows only while it is open.
+- Opening a card below an open one keeps the pressed button in place on screen.
+
 ## 1.0.0 (2026-12-12)
 
 First release.

@@ -2,8 +2,9 @@
 
 Team cards that open to show a bio, built on a **native Squarespace 7.1 list section**.
 Photos, names, roles and bios stay in the section editor.
-Repo: <https://github.com/swtldesignco/sq-team-flip> · Version **1.0.0** · Status:
-**released (1.0.0, Dec 12, 2026). Running on the Marginalia staging site.**
+Repo: <https://github.com/swtldesignco/sq-team-flip> · Version **1.0.1** · Status:
+**1.0.1 not yet released (1.0.0 released Dec 12, 2026). Running on the Marginalia staging
+site.**
 
 SWTL Design.
 
@@ -25,7 +26,9 @@ SWTL Design.
   social icon set (the same icons as a native Social Links block). They stay visible in
   both states, in the same place, and follow the text's alignment. Closed, they are the
   fill colour; on hover the colours invert.
-- The card is as tall as the longer of its two states, so a long bio never gets cut off.
+- A closed card is only as tall as its photo, name, role and icons. When it opens, it
+  grows if the bio needs more room, and shrinks back on close. A long bio never gets cut
+  off and never leaves a gap on the closed page.
 - Fonts, sizes and colours come from Site Styles and the section's own settings.
 - With reduced motion on, the fill and bio fade in. Nothing moves or turns.
 - When the script is absent (for example in the editor), the list section looks and
@@ -302,11 +305,14 @@ value.
 
 State class: `is-open` on the `li`. A closed bio is `inert`, so Tab skips it. A card with
 icons also gets `sq-tf-card--has-links`. The icons sit above the fill (`z-index: 3`), and
-the bio is laid out in the space above them (`--sq-tf-links-top`). If a bio is too long
-for that space, the icons move down by `--sq-tf-links-extra` in both states, so they
-never jump when the card opens.
+the bio is laid out in the space above them. The bio is out of the page flow. If it is too
+long for the closed card, the script sets `--sq-tf-extra` on the `li`: the height the card
+grows by while open. With icons, they move down by that much; without, the room is added
+under the text. `--sq-tf-bio-height` is the height of the bio area.
 The script sets `--sq-tf-media-top` and `--sq-tf-media-right` on each `li`, so the button
-sits on the corner of the photo. It stays there in both states: only the icon turns.
+sits on the corner of the photo. It stays there in both states: only the icon turns. It
+measures `.list-item-media`, because Squarespace's site animations slide
+`.list-item-media-inner` on load, and measures again when that slide ends.
 
 ## Global settings
 
@@ -317,7 +323,7 @@ See the Customizations tables. `window.sqTeamFlip` must be set **above** the scr
 | Call | What it does |
 | --- | --- |
 | `window.sqTeamFlip.init()` | Builds any listed section not built yet. Call it after adding a section to the page by script. |
-| `window.sqTeamFlip.version` | `'1.0.0'` |
+| `window.sqTeamFlip.version` | `'1.0.1'` |
 
 The component fires no events.
 
@@ -360,7 +366,8 @@ The component fires no events.
   `.list-item-content__button-container`. Add a button to one person and check that it
   shows under the bio.
 - **Site animations.** Squarespace adds a `preFade` class to list text. Moved text kept
-  showing on the staging page, but other animation styles have not been checked.
+  showing on the staging page. The slide style (`preSlide`) is handled in 1.0.1 and passes
+  a simulated check on the demo page; it has not been checked on a live site.
 - **Role as its own paragraph (Enter).** Passes a scripted check on the demo page. The
   staging page only has the Shift + Enter form.
 - **Chrome only.** Safari, Firefox and real phones have not been checked.

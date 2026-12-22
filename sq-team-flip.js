@@ -1,5 +1,5 @@
 /*!
- * sq-team-flip.js v1.0.0
+ * sq-team-flip.js v1.0.1
  * Team cards that open to show a bio, on a native Squarespace 7.1 list section.
  * SWTL Design. github.com/swtldesignco/sq-team-flip
  *
@@ -387,6 +387,40 @@
 
   var cards = []; // built cards that have a bio
 
+  // Distance from the top of "root" to the top of "node", ignoring transforms
+  // (Squarespace's site animations slide the text in on load).
+  function offsetIn(node, root) {
+    var top = 0;
+    while (node && node !== root) {
+      top += node.offsetTop;
+      node = node.offsetParent;
+    }
+    return top;
+  }
+
+  // Opening a card closes any other. When the other one sits above (phones),
+  // the page gets shorter, so scroll along to keep the pressed button in view.
+  function holdInPlace(button) {
+    if (!document.querySelector('.sq-tf-card.is-open')) { return; }
+    var top = button.getBoundingClientRect().top;
+    var end = Date.now() + 1500;
+    function stop() { end = 0; }
+    window.addEventListener('wheel', stop, { passive: true, once: true });
+    window.addEventListener('touchstart', stop, { passive: true, once: true });
+    window.addEventListener('keydown', stop, { once: true });
+    (function step() {
+      if (Date.now() > end) {
+        window.removeEventListener('wheel', stop);
+        window.removeEventListener('touchstart', stop);
+        window.removeEventListener('keydown', stop);
+        return;
+      }
+      var moved = button.getBoundingClientRect().top - top;
+      if (Math.abs(moved) >= 1) { window.scrollBy({ top: moved, behavior: 'instant' }); }
+      window.requestAnimationFrame(step);
+    })();
+  }
+
   function buildCard(item) {
     if (item.classList.contains('sq-tf-card')) { return; }
 
@@ -471,6 +505,7 @@
     }
 
     toggle.addEventListener('click', function () {
+      holdInPlace(toggle);
       setOpen(!item.classList.contains('is-open'));
     });
 
@@ -483,9 +518,12 @@
     });
 
     // Keep the button on the corner of the photo, whatever the photo's width.
-    // With icons, the bio fills the space above them; a long bio moves the
-    // icons down (in both states, so they never jump).
-    var media = front.querySelector('.list-item-media-inner') || front.querySelector('.list-item-media');
+    // A closed card is only as tall as its photo, name, role and icons. If the
+    // bio needs more room, "extra" is how much the card grows while it is open.
+    // The outer wrapper is measured because Squarespace's site animations slide
+    // the inner one, so on load its position is not where the photo ends up.
+    var mediaInner = front.querySelector('.list-item-media-inner');
+    var media = front.querySelector('.list-item-media') || mediaInner;
     var extra = 0;
     function place() {
       var card = inner.getBoundingClientRect();
@@ -496,17 +534,32 @@
           item.style.setProperty('--sq-tf-media-right', Math.max(0, Math.round(card.right - photo.right)) + 'px');
         }
       }
+      var style = window.getComputedStyle(back);
+      var need = panel.offsetHeight + parseFloat(style.paddingTop) + parseFloat(style.paddingBottom);
+      var room; // height the bio has in the closed card
       if (row) {
-        var rowTop = row.getBoundingClientRect().top - card.top - extra;
-        var style = window.getComputedStyle(back);
-        var need = panel.offsetHeight + parseFloat(style.paddingTop) + parseFloat(style.paddingBottom);
-        var next = Math.max(0, Math.ceil(need - rowTop));
-        if (next !== extra) {
-          extra = next;
-          item.style.setProperty('--sq-tf-links-extra', extra + 'px');
-        }
-        item.style.setProperty('--sq-tf-links-top', Math.round(rowTop + extra) + 'px');
+        // Down to the icons. The space above them is taken out of the margin,
+        // so the sum is the same closed, open, or part way.
+        // (The back's bottom padding is --sq-tf-links-space, in pixels.)
+        var grown = parseFloat(window.getComputedStyle(row).marginTop) - parseFloat(style.paddingBottom);
+        room = offsetIn(row, inner) - grown;
+      } else {
+        room = front.offsetHeight - parseFloat(window.getComputedStyle(front).paddingBottom);
       }
+      // Part way through the motion the sums are off by a rounded pixel. Taking
+      // that as a change would restart the motion on every frame.
+      var next = Math.max(0, Math.ceil(need - room));
+      if (Math.abs(next - extra) > 1) { extra = next; }
+      item.style.setProperty('--sq-tf-extra', extra + 'px');
+      item.style.setProperty('--sq-tf-bio-height', Math.round(room + extra) + 'px');
+    }
+
+    // Safety net: measure again once the photo's own load animation ends.
+    // Transitions on the image inside it (rounded corners) are ignored.
+    if (mediaInner) {
+      mediaInner.addEventListener('transitionend', function (event) {
+        if (event.target === mediaInner) { place(); }
+      });
     }
 
     setOpen(false);
@@ -531,7 +584,11 @@
   }
 
   document.addEventListener('click', closeOthers);
-  document.addEventListener('focusin', closeOthers);
+  // Keyboard focus only: a mouse press also moves focus, and closing a card
+  // then could shift the page before the click lands.
+  document.addEventListener('focusin', function (event) {
+    if (event.target.matches(':focus-visible')) { closeOthers(event); }
+  });
   window.addEventListener('resize', placeAll);
   window.addEventListener('load', placeAll);
 
@@ -600,7 +657,7 @@
     }
   }
 
-  cfg.version = '1.0.0';
+  cfg.version = '1.0.1';
   cfg.init = init;
   window.sqTeamFlip = cfg;
 
