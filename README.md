@@ -24,7 +24,7 @@ SWTL Design.
   card.
 - Email, social and website links become icons under the role, using Squarespace's own
   social icon set (the same icons as a native Social Links block). They stay visible in
-  both states, in the same place, and follow the text's alignment. Closed, they are the
+  both states (a long bio moves them down while the card is open) and follow the text's alignment. Closed, they are the
   fill colour; on hover the colours invert.
 - A closed card is only as tall as its photo, name, role and icons. When it opens, it
   grows if the bio needs more room, and shrinks back on close. A long bio never gets cut
